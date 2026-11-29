@@ -300,6 +300,22 @@
   html[lang=zh-Hans] body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif}
   html[lang=zh-Hans] h1,html[lang=zh-Hans] h2,html[lang=zh-Hans] h3{letter-spacing:0}
   html[lang=zh-Hans] .eyebrow{text-transform:none;letter-spacing:.06em}
+  /* guides */
+  .eyebrow a{color:inherit;text-decoration:none}.eyebrow a:hover{text-decoration:underline}
+  .prose{max-width:760px}
+  .prose h2{font-size:clamp(21px,2vw,26px);margin:36px 0 10px;text-wrap:balance}
+  .prose p,.prose li{font-size:17px;line-height:1.65;color:var(--ink)}
+  .prose ul{padding-left:22px;margin:10px 0 14px}.prose li{margin:6px 0}
+  .prose .glede{font-size:19px;color:var(--muted);margin-top:0}
+  .gmeta{color:var(--muted);font-size:14px;margin:0 0 22px}
+  .tblwrap{overflow-x:auto;margin:14px 0}
+  .gtbl{width:100%;border-collapse:collapse;font-size:16px;background:#fff;border:1px solid var(--line)}
+  .gtbl th,.gtbl td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+  .gtbl th{background:var(--brand-soft);color:var(--brand-dark);font-weight:650}
+  .prose .gnote{background:var(--brand-soft);border-left:4px solid var(--brand);padding:12px 16px;border-radius:8px;font-size:15px}
+  .prose .gsrc{padding-left:20px}.prose .gsrc li{font-size:14px;color:var(--muted);margin:6px 0;overflow-wrap:anywhere}
+  .gcard{display:block;text-decoration:none;color:inherit}.gcard h3{color:var(--brand);margin:0 0 6px}.gcard p{margin:0 0 10px;color:var(--muted)}.gmore{color:var(--brand);font-weight:600;font-size:15px}
+  @media (max-width:520px){.prose p,.prose li{font-size:15.5px}.prose .glede{font-size:16.5px}.gtbl{font-size:14px}.gtbl th,.gtbl td{padding:8px 9px}}
 </style>
 <!-- Cloudflare Web Analytics (visit counting). The owner can switch it off in one browser by visiting /?nocount=1, and back on with /?nocount=0 -->
 <script>
@@ -313,7 +329,7 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
 <header class="top">
   <div class="wide nav">
     <a class="brand" href="/zh/" aria-label="Easy School Fees Planner home"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A4644"/><stop offset=".55" stop-color="#0F5F5C"/><stop offset="1" stop-color="#1B9088"/></linearGradient><linearGradient id="hSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE08A"/><stop offset="1" stop-color="#F4B860"/></linearGradient><clipPath id="hCl"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#hCl)"><rect width="64" height="64" fill="url(#hSky)"/><rect x="12" y="44" width="8" height="10" rx="1.5" fill="#9DD6CF"/><rect x="23" y="38" width="8" height="16" rx="1.5" fill="#C6E8E3"/><rect x="34" y="32" width="8" height="22" rx="1.5" fill="#E3F1EF"/><circle cx="50" cy="44" r="7" fill="url(#hSun)"/><text x="50" y="47.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#8A5A14">$</text><path d="M32 9 56 20 32 31 8 20z" fill="#FFFFFF"/><path d="M52 21.5v8" stroke="#F4B860" stroke-width="2.2" stroke-linecap="round"/><circle cx="52" cy="31.5" r="2.4" fill="#F4B860"/></g></svg>Easy School Fees Planner</a>
-    <nav class="pills" aria-label="Main"><a href="/zh/#try">免费试用</a><a href="/zh/how-it-works/">使用方法</a><a href="/zh/pricing/" aria-current="page">价格</a><a href="/zh/privacy/">隐私</a></nav>
+    <nav class="pills" aria-label="Main"><a href="/zh/#try">免费试用</a><a href="/zh/how-it-works/">使用方法</a><a href="/zh/guides/">指南</a><a href="/zh/pricing/" aria-current="page">价格</a><a href="/zh/privacy/">隐私</a></nav>
     <ul class="navr">
       <li class="langs" role="group" aria-label="语言"><a href="/pricing/" hreflang="en-AU" lang="en" aria-label="English" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00247D"/><path d="M0 0l15 10M15 0L0 10" stroke="#fff" stroke-width="2"/><path d="M0 0l15 10M15 0L0 10" stroke="#CF142B" stroke-width=".8"/><path d="M7.5 0v10M0 5h15" stroke="#fff" stroke-width="3.4"/><path d="M7.5 0v10M0 5h15" stroke="#CF142B" stroke-width="2"/><polygon points="7.50,12.20 8.26,14.15 10.35,14.27 8.74,15.60 9.26,17.63 7.50,16.50 5.74,17.63 6.26,15.60 4.65,14.27 6.74,14.15" fill="#fff"/><polygon points="22.00,2.40 22.29,3.20 23.14,3.23 22.48,3.75 22.71,4.57 22.00,4.10 21.29,4.57 21.52,3.75 20.86,3.23 21.71,3.20" fill="#fff"/><polygon points="26.00,6.80 26.29,7.60 27.14,7.63 26.48,8.15 26.71,8.97 26.00,8.50 25.29,8.97 25.52,8.15 24.86,7.63 25.71,7.60" fill="#fff"/><polygon points="22.00,14.80 22.29,15.60 23.14,15.63 22.48,16.15 22.71,16.97 22.00,16.50 21.29,16.97 21.52,16.15 20.86,15.63 21.71,15.60" fill="#fff"/><polygon points="18.00,7.80 18.29,8.60 19.14,8.63 18.48,9.15 18.71,9.97 18.00,9.50 17.29,9.97 17.52,9.15 16.86,8.63 17.71,8.60" fill="#fff"/><polygon points="24.20,10.60 24.41,11.12 24.96,11.15 24.53,11.51 24.67,12.05 24.20,11.75 23.73,12.05 23.87,11.51 23.44,11.15 23.99,11.12" fill="#fff"/></svg></a><a href="/zh/pricing/" hreflang="zh-Hans" lang="zh-Hans" aria-label="中文（简体）" title="中文" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#DE2910"/><polygon points="5.00,2.00 5.71,4.03 7.85,4.07 6.14,5.37 6.76,7.43 5.00,6.20 3.24,7.43 3.86,5.37 2.15,4.07 4.29,4.03" fill="#FFDE00"/><polygon points="10.94,1.66 10.38,2.11 10.62,2.79 10.01,2.40 9.44,2.83 9.62,2.14 9.04,1.72 9.75,1.68 9.97,1.00 10.22,1.67" fill="#FFDE00"/><polygon points="12.98,4.37 12.28,4.49 12.14,5.19 11.81,4.55 11.10,4.64 11.61,4.13 11.31,3.48 11.94,3.80 12.47,3.32 12.36,4.02" fill="#FFDE00"/><polygon points="13.00,7.20 12.32,7.44 12.31,8.15 11.88,7.58 11.19,7.79 11.60,7.20 11.19,6.61 11.88,6.82 12.31,6.25 12.32,6.96" fill="#FFDE00"/><polygon points="10.98,9.03 10.36,9.38 10.47,10.08 9.94,9.60 9.31,9.92 9.61,9.27 9.10,8.76 9.81,8.85 10.14,8.21 10.28,8.91" fill="#FFDE00"/></svg></a></li>
       <li class="hide-sm" data-signin><a href="/app/?lang=zh">登录</a></li>
@@ -321,7 +337,7 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
       <li><button type="button" class="burger" id="burger" aria-label="菜单" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></li>
     </ul>
   </div>
-  <nav class="mnav" id="mnav" aria-label="菜单" hidden><a href="/zh/">首页</a><a href="/zh/#try">免费试用</a><a href="/zh/how-it-works/">使用方法</a><a href="/zh/pricing/" aria-current="page">价格</a><a href="/zh/privacy/">隐私</a><a data-signin href="/app/?lang=zh">登录</a></nav>
+  <nav class="mnav" id="mnav" aria-label="菜单" hidden><a href="/zh/">首页</a><a href="/zh/#try">免费试用</a><a href="/zh/how-it-works/">使用方法</a><a href="/zh/guides/">指南</a><a href="/zh/pricing/" aria-current="page">价格</a><a href="/zh/privacy/">隐私</a><a data-signin href="/app/?lang=zh">登录</a></nav>
 </header>
 
 <main id="top">
@@ -368,7 +384,7 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
       </div>
       <div>
         <h4>浏览</h4>
-        <ul><li><a href="/zh/how-it-works/">使用方法</a></li><li><a href="/zh/pricing/">价格</a></li><li><a href="/zh/privacy/">隐私</a></li><li data-signin><a href="/app/?lang=zh">登录</a></li></ul>
+        <ul><li><a href="/zh/how-it-works/">使用方法</a></li><li><a href="/zh/guides/">指南</a></li><li><a href="/zh/pricing/">价格</a></li><li><a href="/zh/privacy/">隐私</a></li><li data-signin><a href="/app/?lang=zh">登录</a></li></ul>
       </div>
       <div>
         <h4>须知</h4>
