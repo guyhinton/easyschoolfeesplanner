@@ -315,7 +315,19 @@
   .prose .gnote{background:var(--brand-soft);border-left:4px solid var(--brand);padding:12px 16px;border-radius:8px;font-size:15px}
   .prose .gsrc{padding-left:20px}.prose .gsrc li{font-size:14px;color:var(--muted);margin:6px 0;overflow-wrap:anywhere}
   .gcard{display:block;text-decoration:none;color:inherit}.gcard h3{color:var(--brand);margin:0 0 6px}.gcard p{margin:0 0 10px;color:var(--muted)}.gmore{color:var(--brand);font-weight:600;font-size:15px}
-  @media (max-width:520px){.prose p,.prose li{font-size:15.5px}.prose .glede{font-size:16.5px}.gtbl{font-size:14px}.gtbl th,.gtbl td{padding:8px 9px}}
+  /* schools */
+  .sfig{font-weight:650;color:var(--ink)!important}
+  .sstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+  .sstats div{background:var(--brand-soft);border-radius:12px;padding:14px 16px}
+  .sstats span{display:block;font-size:14px;color:var(--muted)}.sstats strong{display:block;font-size:22px;color:var(--brand-dark);margin-top:4px}
+  .stbl th[scope=row]{background:#fff;font-weight:600;white-space:nowrap}.stbl td{white-space:nowrap}.stbl .stot th,.stbl .stot td{background:var(--brand-soft);border-top:2px solid var(--brand)}
+  .sna{color:var(--muted);font-style:italic}
+  .sbars{margin:12px 0}.sbrow{display:grid;grid-template-columns:86px 1fr 84px;align-items:center;gap:10px;margin:5px 0;font-size:14px}
+  .sbt{position:relative;height:16px;background:#F1F4F4;border-radius:8px;overflow:hidden}.sbt i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+  .b1{background:var(--brand)}.b2{background:#B7D8D4}.sbrow b{text-align:right;font-weight:600}
+  .sleg{font-size:14px;color:var(--muted)}.sleg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}
+  @media (max-width:640px){.sstats{grid-template-columns:1fr 1fr 1fr;gap:8px}.sstats div{padding:10px}.sstats span{font-size:12px}.sstats strong{font-size:16px}.stbl th,.stbl td{padding:7px 8px!important;font-size:13px}.sbrow{grid-template-columns:64px 1fr 74px;font-size:13px}}
+  @media (max-width:520px){.stbl th:nth-child(3),.stbl td:nth-child(3){display:none}.prose p,.prose li{font-size:15.5px}.prose .glede{font-size:16.5px}.gtbl{font-size:14px}.gtbl th,.gtbl td{padding:8px 9px}}
 </style>
 <!-- Cloudflare Web Analytics (visit counting). The owner can switch it off in one browser by visiting /?nocount=1, and back on with /?nocount=0 -->
 <script>
