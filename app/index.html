@@ -100,6 +100,17 @@
 </main>
 <script>
 (function(){
+  // The planner is for tablets, laptops and desktops. On a phone this page does not sign anyone in.
+  try{ if(Math.min(screen.width,screen.height)<600){
+    var zh=/[?&]lang=zh/.test(location.search)||(!/[?&]lang=en/.test(location.search)&&localStorage.getItem('sfp_lang')==='zh');
+    document.title=zh?'请使用平板电脑或更大的设备':'Please use a tablet or larger device';
+    document.querySelector('main').innerHTML='<section class="card"><h1>'+(zh?'请使用平板电脑或更大的设备':'Please use a tablet or larger device')+'</h1><p>'+(zh?'本规划器适合在平板电脑、笔记本电脑或台式电脑的屏幕上使用，因此无法在手机上登录。请在更大的设备上登录并开始规划。':'The planner works best on a tablet, laptop or desktop screen, so signing in is not available on a phone. Please come back on a larger device to sign in and start planning.')+'</p><p><a href="/'+(zh?'zh/':'')+'">'+(zh?'返回网站首页':'Back to the website')+'</a></p></section>';
+    window.__sfpPhone=true; } }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  if(window.__sfpPhone)return;
   var WORKER='https://purple-mountain-ecf7.guy-h-hinton.workers.dev'.replace(/\/+$/,'');   // the deployed Worker address: no slash on the end
   var $=function(i){return document.getElementById(i)}, VIEWS=['v-loading','v-signin','v-forgot','v-reset','v-code','v-plans','v-done'];
   // Language: the website passes ?lang=zh (or en); the planner opens in the same language.
