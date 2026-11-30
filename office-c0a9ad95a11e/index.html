@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>Office</title>
+<style>
+body{font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f5f7f7;color:#12302f}
+main{max-width:860px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px}
+.card{background:#fff;border:1px solid #d5e0df;border-radius:10px;padding:16px;margin-bottom:16px}
+label{display:block;font-size:14px;margin:10px 0 3px}
+input{width:100%;box-sizing:border-box;padding:9px;border:1px solid #9bb;border-radius:6px;font:inherit}
+button{margin-top:12px;padding:9px 16px;border:0;border-radius:6px;background:#0F5F5C;color:#fff;font:inherit;cursor:pointer}
+button.sec{background:#e3eceb;color:#12302f;margin-left:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e1eae9;vertical-align:top}
+.msg{margin-top:10px;font-size:14px}.err{color:#a02020}.ok{color:#0b6b3a}
+.lnk{word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+small{color:#5a7473}
+</style></head><body><main>
+<h1>Office</h1><small>Private. Nothing here works without your admin token, which is held in this tab only.</small>
+<div class="card"><label for="tok">Admin token</label><input id="tok" type="password" autocomplete="off" placeholder="Paste your ADMIN_PUBLISH_TOKEN">
+<button id="load" type="button">Unlock and list partners</button><div id="m1" class="msg"></div></div>
+<h2>New partner</h2>
+<form class="card" id="f" autocomplete="off">
+<label for="n">Partner name</label><input id="n" required maxlength="80">
+<label for="s">School to donate to</label><input id="s" required maxlength="120">
+<label for="e">Partner email (optional)</label><input id="e" type="email" maxlength="120">
+<button type="submit">Create partner link</button><div id="m2" class="msg"></div></form>
+<h2>Partners</h2><div class="card"><div id="list"><small>Unlock to see your partners.</small></div></div>
+</main>
+<script>
+(function(){
+var W='https://purple-mountain-ecf7.guy-h-hinton.workers.dev', $=function(i){return document.getElementById(i)};
+function say(id,t,c){var m=$(id);m.textContent=t;m.className='msg '+(c||'')}
+function call(method,path,body){
+  var t=$('tok').value.trim(); if(!t) return Promise.reject(new Error('Paste your admin token first.'));
+  return fetch(W+path,{method:method,headers:Object.assign({'Authorization':'Bearer '+t},body?{'Content-Type':'application/json'}:{}),body:body?JSON.stringify(body):undefined})
+   .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.ok===false) throw new Error(j.error||('Error '+r.status)); return j})});
+}
+function cell(tr,txt,cls){var td=document.createElement('td'); td.textContent=txt==null?'':txt; if(cls) td.className=cls; tr.appendChild(td); return td}
+function render(ps){
+  var box=$('list'); box.textContent='';
+  if(!ps.length){box.innerHTML='<small>No partners yet.</small>';return}
+  var t=document.createElement('table'), h=document.createElement('tr');
+  ['Name','School','Link','Joined','Subscribed','Created'].forEach(function(x){var th=document.createElement('th');th.textContent=x;h.appendChild(th)}); t.appendChild(h);
+  ps.sort(function(a,b){return String(b.created).localeCompare(String(a.created))}).forEach(function(p){
+    var tr=document.createElement('tr'); cell(tr,p.name+(p.email?' ('+p.email+')':'')); cell(tr,p.school); cell(tr,p.link,'lnk');
+    cell(tr,p.joined||0); cell(tr,p.paid||0); cell(tr,String(p.created||'').slice(0,10)); t.appendChild(tr)});
+  box.appendChild(t);
+}
+function load(){say('m1','Loading...');
+  return call('GET','/admin/partners').then(function(j){render(j.partners||[]);say('m1','Unlocked. '+(j.partners||[]).length+' partner(s).','ok')}).catch(function(e){say('m1',e.message,'err')})}
+$('load').onclick=load;
+$('f').onsubmit=function(ev){ev.preventDefault(); say('m2','Creating...');
+  var b={name:$('n').value.trim(),school:$('s').value.trim()}, em=$('e').value.trim(); if(em) b.email=em;
+  call('POST','/admin/partner',b).then(function(j){
+    var m=$('m2'); m.className='msg ok'; m.textContent='Created. Send this link to '+b.name+' (A$'+((j.donation&&String(j.donation).replace(/^A?\$/,''))||'20')+' donation per subscribing family): ';
+    var s=document.createElement('div'); s.className='lnk'; s.textContent=j.link; m.appendChild(s);
+    var c=document.createElement('button'); c.type='button'; c.className='sec'; c.textContent='Copy link'; c.onclick=function(){navigator.clipboard.writeText(j.link).then(function(){c.textContent='Copied'})}; m.appendChild(c);
+    $('f').reset(); load();
+  }).catch(function(e){say('m2',e.message,'err')});
+};
+})();
+</script></body></html>
