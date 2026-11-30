@@ -2,7 +2,7 @@ Easy School Fees Planner - introduction video transcript
 
 Choosing the right school, at the right time, for a growing family is a complex and daunting decision.
 
-House prices are high, costs keep rising, and future income streams are less certain than they used to be.
+House prices are high, costs keep rising, and future income streams are more complex and less certain than they used to be.
 
 John: Our biggest issue was trying to balance everything at once: our current mortgage, the costs of moving to a bigger house with a larger mortgage, while still giving our children the best education we could afford.
 
@@ -30,9 +30,9 @@ There's a row for each child's school years, one for your home, and one for work
 
 Now the hard part becomes simple.
 
-Drag the home purchase to a different year, and the larger mortgage, the repayments and the school fees you can still afford all update straight away.
+Drag the home purchase to a different year, and the new mortgage, the repayments and the school fees you can still afford all update straight away.
 
-John: Let's see what happens if we buy a year later.
+John: Let's see what happens if we buy a year later, or rent for a while before we buy our next house.
 
 Real life brings other costs too.
 
@@ -54,13 +54,21 @@ Add a work break, or a windfall.
 
 Years where the money doesn't stretch are flagged, so you can see exactly which choice causes the squeeze.
 
+You can also stretch the school fee payments over more years, and enter an interest rate if your payment plan charges one.
+
 On a busy screen, open the board in full screen.
 
 Then switch on the magnifier and drag it over any part of the plan to read the figures in large print.
 
+In full screen, flip to the chart view to see exactly where the tight years fall, then explore different options to ease them.
+
 Jane: It used to be a spreadsheet nightmare.
 
-Now it's a few clicks and drags.
+Now it's so much simpler.
+
+We can experiment and get a new plan with a few clicks and drags.
+
+John: It even showed us the largest home a lender would allow, based on our chosen schools, our income and everything else we'd entered.
 
 Jane: We moved things around until we were comfortable we had the right balance between our key choices.
 
