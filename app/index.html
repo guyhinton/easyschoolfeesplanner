@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Sign in · Easy School Fees Planner</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 64 64%22 xmlns=%22http://www.w3.org/2000/svg%22 width=%2264%22 height=%2264%22 role=%22img%22 aria-label=%22Easy School Fees Planner logo%22%3E%3Cdefs%3E%3ClinearGradient id=%22lSky%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%230A4644%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%230F5F5C%22/%3E%3Cstop offset=%221%22 stop-color=%22%231B9088%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22lSun%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23FBE08A%22/%3E%3Cstop offset=%221%22 stop-color=%22%23F4B860%22/%3E%3C/linearGradient%3E%3CclipPath id=%22lCl%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path=%22url(%23lCl)%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22url(%23lSky)%22/%3E%3Crect x=%2212%22 y=%2244%22 width=%228%22 height=%2210%22 rx=%221.5%22 fill=%22%239DD6CF%22/%3E%3Crect x=%2223%22 y=%2238%22 width=%228%22 height=%2216%22 rx=%221.5%22 fill=%22%23C6E8E3%22/%3E%3Crect x=%2234%22 y=%2232%22 width=%228%22 height=%2222%22 rx=%221.5%22 fill=%22%23E3F1EF%22/%3E%3Ccircle cx=%2250%22 cy=%2244%22 r=%227%22 fill=%22url(%23lSun)%22/%3E%3Ctext x=%2250%22 y=%2247.5%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 font-size=%2210%22 fill=%22%238A5A14%22%3E%24%3C/text%3E%3Cpath d=%22M32 9 56 20 32 31 8 20z%22 fill=%22%23FFFFFF%22/%3E%3Cpath d=%22M52 21.5v8%22 stroke=%22%23F4B860%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2252%22 cy=%2231.5%22 r=%222.4%22 fill=%22%23F4B860%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="School Fees"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0F5F5C">
 <style>
   :root{--ink:#14211F;--muted:#51615E;--line:#DCE6E3;--brand:#0F5F5C;--brand-dark:#0A4644;--brand-soft:#E3F1EF;--accent:#F4A261}
   *{box-sizing:border-box}
@@ -101,7 +102,7 @@
 <script>
 (function(){
   // The planner is for tablets, laptops and desktops. On a phone this page does not sign anyone in.
-  try{ if(Math.min(screen.width,screen.height)<600){
+  try{ if(Math.min(screen.width,screen.height)<600 && !/[?&]session_id=/.test(location.search)){
     var zh=/[?&]lang=zh/.test(location.search)||(!/[?&]lang=en/.test(location.search)&&localStorage.getItem('sfp_lang')==='zh');
     document.title=zh?'请使用平板电脑或更大的设备':'Please use a tablet or larger device';
     document.querySelector('main').innerHTML='<section class="card"><h1>'+(zh?'请使用平板电脑或更大的设备':'Please use a tablet or larger device')+'</h1><p>'+(zh?'本规划器适合在平板电脑、笔记本电脑或台式电脑的屏幕上使用，因此无法在手机上登录。请在更大的设备上登录并开始规划。':'The planner works best on a tablet, laptop or desktop screen, so signing in is not available on a phone. Please come back on a larger device to sign in and start planning.')+'</p><p><a href="/'+(zh?'zh/':'')+'">'+(zh?'返回网站首页':'Back to the website')+'</a></p></section>';
@@ -129,6 +130,7 @@
 
   // Hand over to the app: the Worker returns the app page only for a signed-in, approved, unexpired licence.
   function loadApp(token){
+    if(Math.min(screen.width,screen.height)<600){ done('You are all set','Your planner works best on a tablet, laptop or computer. On that device, go to easyschoolfeesplanner.com.au and tap Sign in, using the same email and password you just chose.',''); return }   // a phone: signed up, but the planner itself opens on a bigger screen
     $('loading-text').textContent='Opening your planner...'; view('v-loading');
     fetch(WORKER+'/app?t='+encodeURIComponent(token)).then(function(r){
       if(!r.ok) return r.json().catch(function(){return {}}).then(function(j){throw new Error(j.error||'The planner could not be opened. Please sign in again.')});
@@ -138,7 +140,7 @@
   }
   function handleSignInAnswer(j,fromSignUp){
     if(j&&j.valid&&j.appToken) return loadApp(j.appToken);
-    if(j&&j.pending) return done('Your request is with us','We review each request personally and will email you when it is approved, usually within one business day. Your trial starts when it is approved. Your card has not been charged.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
+    if(j&&j.pending) return done('Your request is with us','We review each request personally and will email you when it is approved, usually within one business day. Your trial starts when it is approved. Your card has not been charged. When you hear from us, open the planner on a tablet, laptop or computer.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
     if(j&&j.declined) return done('Your request was not approved',j.error||'Please contact info@easyschoolfeesplanner.com.au.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
     if(j&&j.expired&&j.canSubscribe){ $('pl-title').textContent=j.subscriptionEnded?'Your subscription has ended':(j.error||'Your trial has ended'); $('pl-body').textContent=j.subscriptionEnded?'Choose a plan to carry on. Your plan starts straight away, and you can cancel at any time.':'Thank you for trying Easy School Fees Planner. To carry on, choose a plan. Your plan starts straight away, and you can cancel at any time.'; return view('v-plans'); }
     if(j&&j.expired) return done(j.error||'Your trial has ended','To continue, please contact info@easyschoolfeesplanner.com.au.',j.licenceNumber?'Licence: '+j.licenceNumber:'');
