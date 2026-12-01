@@ -101,17 +101,6 @@
 </main>
 <script>
 (function(){
-  // The planner is for tablets, laptops and desktops. On a phone this page does not sign anyone in.
-  try{ if(Math.min(screen.width,screen.height)<600 && !/[?&]session_id=/.test(location.search)){
-    var zh=/[?&]lang=zh/.test(location.search)||(!/[?&]lang=en/.test(location.search)&&localStorage.getItem('sfp_lang')==='zh');
-    document.title=zh?'请使用平板电脑或更大的设备':'Please use a tablet or larger device';
-    document.querySelector('main').innerHTML='<section class="card"><h1>'+(zh?'请使用平板电脑或更大的设备':'Please use a tablet or larger device')+'</h1><p>'+(zh?'本规划器适合在平板电脑、笔记本电脑或台式电脑的屏幕上使用，因此无法在手机上登录。请在更大的设备上登录并开始规划。':'The planner works best on a tablet, laptop or desktop screen, so signing in is not available on a phone. Please come back on a larger device to sign in and start planning.')+'</p><p><a href="/'+(zh?'zh/':'')+'">'+(zh?'返回网站首页':'Back to the website')+'</a></p></section>';
-    window.__sfpPhone=true; } }catch(e){}
-})();
-</script>
-<script>
-(function(){
-  if(window.__sfpPhone)return;
   var WORKER='https://purple-mountain-ecf7.guy-h-hinton.workers.dev'.replace(/\/+$/,'');   // the deployed Worker address: no slash on the end
   var $=function(i){return document.getElementById(i)}, VIEWS=['v-loading','v-signin','v-forgot','v-reset','v-code','v-plans','v-done'];
   // Language: the website passes ?lang=zh (or en); the planner opens in the same language.
@@ -130,7 +119,6 @@
 
   // Hand over to the app: the Worker returns the app page only for a signed-in, approved, unexpired licence.
   function loadApp(token){
-    if(Math.min(screen.width,screen.height)<600){ done('You are all set','Your planner works best on a tablet, laptop or computer. On that device, go to easyschoolfeesplanner.com.au and tap Sign in, using the same email and password you just chose.',''); return }   // a phone: signed up, but the planner itself opens on a bigger screen
     $('loading-text').textContent='Opening your planner...'; view('v-loading');
     fetch(WORKER+'/app?t='+encodeURIComponent(token)).then(function(r){
       if(!r.ok) return r.json().catch(function(){return {}}).then(function(j){throw new Error(j.error||'The planner could not be opened. Please sign in again.')});
@@ -140,7 +128,7 @@
   }
   function handleSignInAnswer(j,fromSignUp){
     if(j&&j.valid&&j.appToken) return loadApp(j.appToken);
-    if(j&&j.pending) return done('Your request is with us','We review each request personally and will email you when it is approved, usually within one business day. Your trial starts when it is approved. Your card has not been charged. When you hear from us, open the planner on a tablet, laptop or computer.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
+    if(j&&j.pending) return done('Your request is with us','We review each request personally and will email you when it is approved, usually within one business day. Your trial starts when it is approved. Your card has not been charged. When you hear from us, sign in here. Setting up your family is easiest on a tablet, laptop or computer; your plan can then be opened on your phone from the Cloud.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
     if(j&&j.declined) return done('Your request was not approved',j.error||'Please contact info@easyschoolfeesplanner.com.au.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
     if(j&&j.expired&&j.canSubscribe){ $('pl-title').textContent=j.subscriptionEnded?'Your subscription has ended':(j.error||'Your trial has ended'); $('pl-body').textContent=j.subscriptionEnded?'Choose a plan to carry on. Your plan starts straight away, and you can cancel at any time.':'Thank you for trying Easy School Fees Planner. To carry on, choose a plan. Your plan starts straight away, and you can cancel at any time.'; return view('v-plans'); }
     if(j&&j.expired) return done(j.error||'Your trial has ended','To continue, please contact info@easyschoolfeesplanner.com.au.',j.licenceNumber?'Licence: '+j.licenceNumber:'');
