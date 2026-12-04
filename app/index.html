@@ -100,6 +100,7 @@
     <p class="ref" id="dn-ref"></p>
     <button class="btn" id="dn-back" type="button">Back to sign in</button>
   </section>
+  <p id="dg" class="foot" style="font-size:11px;margin-top:14px;word-break:break-word"></p>
   <p class="foot" style="font-size:12px;margin-top:22px">&copy; <span id="yr">2026</span> ABN 30 408 209 039 trading as Easy School Fees Planner. All rights reserved.</p>
 </main>
 <script>
@@ -120,6 +121,8 @@
   function post(path,body){return api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
   // Stay signed in on this device (like the Strava app): a random device token is kept here, and the planner opens straight away from the icon.
   var DKEY='sfp_device_v1', EKEY='sfp_last_email_v1';
+  function dg(m){try{var a=JSON.parse(localStorage.getItem('sfp_diag_v1')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+m);localStorage.setItem('sfp_diag_v1',JSON.stringify(a.slice(-6)))}catch(e){} showDg()}
+  function showDg(){try{var a=JSON.parse(localStorage.getItem('sfp_diag_v1')||'[]');$('dg').textContent=a.length?('Device check: '+a.join(' | ')):''}catch(e){}}
   function getDev(){try{var d=JSON.parse(localStorage.getItem(DKEY)||'null');return d&&/^[0-9a-f]{64}$/.test(d.t)?d:null}catch(e){return null}}
   function setDev(t){try{localStorage.setItem(DKEY,JSON.stringify({t:t,at:Date.now()}))}catch(e){}}
   function clearDev(){try{localStorage.removeItem(DKEY)}catch(e){}}
@@ -128,6 +131,7 @@
   try{var le=localStorage.getItem(EKEY); if(le&&!$('si-email').value)$('si-email').value=le}catch(e){}
   function resume(d){
     post('/resume',{deviceToken:d.t}).then(function(j){
+      dg('resume HTTP '+(j&&j._status)+' valid='+!!(j&&j.valid)+(j&&j.error?' '+String(j.error).slice(0,50):''));
       if(j&&j.valid&&j.appToken) return loadApp(j.appToken);
       if(j&&j._status===401){ clearDev(); return view('v-signin'); }
       if(j&&(j.pending||j.declined||j.expired)) return handleSignInAnswer(j);
@@ -147,6 +151,7 @@
   }
   function handleSignInAnswer(j,fromSignUp){
     if(j&&j.deviceToken) setDev(j.deviceToken);
+    dg('sign-in valid='+!!(j&&j.valid)+' tick='+($('si-keep').checked?'on':'off')+' token received='+!!(j&&j.deviceToken)+' stored='+!!getDev());
     if(j&&j.valid&&j.appToken) return loadApp(j.appToken);
     if(j&&j.pending) return done('Your request is with us','We review each request personally and will email you when it is approved, usually within one business day. Your trial starts when it is approved. Your card has not been charged. When you hear from us, sign in here. Setting up your family is easiest on a tablet, laptop or computer; your plan can then be opened on your phone from the Cloud.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
     if(j&&j.declined) return done('Your request was not approved',j.error||'Please contact info@easyschoolfeesplanner.com.au.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
@@ -216,8 +221,9 @@
     }).catch(function(){ view('v-signin'); say('si-msg','We could not reach the service to confirm your sign-up. Please reload this page, or contact info@easyschoolfeesplanner.com.au.') });
   }
   else if(q.get('out')){ history.replaceState(null,'','/app/'); view('v-signin'); say('si-msg','You have signed out.','info'); }
-  else if(getDev()){ $('loading-text').textContent='Signing you in...'; view('v-loading'); resume(getDev()); }
+  else if(dg('opened: saved sign-in '+(getDev()?'found':'NOT found')),getDev()){ $('loading-text').textContent='Signing you in...'; view('v-loading'); resume(getDev()); }
   else view('v-signin');
+  showDg();
 })();
 </script>
 <script>try{document.getElementById('yr').textContent=new Date().getFullYear()}catch(e){}</script>
