@@ -94,21 +94,28 @@
     <p class="foot">Use the same email address you signed up with, and the password you chose.</p>
     <p class="foot"><button class="link" id="pl-back" type="button">Back to sign in</button></p>
   </section>
+  <section class="card" id="v-again" hidden>
+    <h1>Sign in</h1>
+    <p class="muted">You have signed out.</p>
+    <p id="ag-email" style="font-weight:700;word-break:break-all;margin:6px 0 0"></p>
+    <button class="btn" id="ag-go" type="button">Continue</button>
+    <p style="text-align:center;margin:18px 0 0"><button class="link" id="ag-other" type="button">Use a different account</button></p>
+    <p style="text-align:center;margin:14px 0 0"><a class="link" id="ag-site" href="/" style="font-size:13px">Go to the website</a></p>
+  </section>
   <section class="card" id="v-done" hidden>
     <h1 id="dn-title"></h1>
     <p id="dn-body"></p>
     <p class="ref" id="dn-ref"></p>
     <button class="btn" id="dn-back" type="button">Back to sign in</button>
   </section>
-  <p id="dg" class="foot" style="font-size:11px;margin-top:14px;word-break:break-word"></p>
   <p class="foot" style="font-size:12px;margin-top:22px">&copy; <span id="yr">2026</span> ABN 30 408 209 039 trading as Easy School Fees Planner. All rights reserved.</p>
 </main>
 <script>
 (function(){
   var WORKER='https://purple-mountain-ecf7.guy-h-hinton.workers.dev'.replace(/\/+$/,'');   // the deployed Worker address: no slash on the end
-  var $=function(i){return document.getElementById(i)}, VIEWS=['v-loading','v-signin','v-forgot','v-reset','v-code','v-plans','v-done'];
+  var $=function(i){return document.getElementById(i)}, VIEWS=['v-loading','v-signin','v-again','v-forgot','v-reset','v-code','v-plans','v-done'];
   // Language: the website passes ?lang=zh (or en); the planner opens in the same language.
-  (function(){var Z={"Keep me signed in on this device": "在此设备上保持登录", "Signing you in...": "正在为您登录...", "You have signed out.": "您已退出登录。", "We could not sign you in automatically. Please sign in.": "无法自动登录，请手动登录。", "Sign in · Easy School Fees Planner": "登录 · Easy School Fees Planner", "One moment": "请稍候", "Checking your details...": "正在核对您的信息……", "Sign in": "登录", "Use the email and password you signed up with.": "请使用您注册时的邮箱和密码。", "Email address": "电子邮箱", "Password": "密码", "Show": "显示", "Hide": "隐藏", "Forgot your password?": "忘记密码？", "Request early access": "申请抢先体验", "Reset your password": "重置密码", "Enter your email address and we will send you a link that works for 30 minutes.": "请输入您的电子邮箱，我们会发送一个30分钟内有效的链接。", "Send the link": "发送链接", "Back to sign in": "返回登录", "Choose a new password": "设置新密码", "Save new password": "保存新密码", "Opening your planner...": "正在打开您的规划器……", "Confirming your card step...": "正在确认您的银行卡步骤……", "Please enter your email and password.": "请输入您的邮箱和密码。", "We could not reach the sign-in service. Please check your connection and try again.": "无法连接登录服务。请检查网络后重试。", "Please enter your email address.": "请输入您的电子邮箱。", "If that email has an account, we have sent a link.": "如果该邮箱已有账户，我们已发送链接。", "Please choose a password of at least 8 characters.": "请设置至少8个字符的密码。", "Your password has been changed. You can sign in now.": "您的密码已更改，现在可以登录。", "The planner could not be opened. Please sign in again.": "无法打开规划器。请重新登录。", "The planner could not be opened. Please try again.": "无法打开规划器。请重试。", "Sign-in did not work. Please try again.": "登录未成功。请重试。", "Your request is with us": "我们已收到您的申请", "Your request was not approved": "您的申请未获批准", "Your trial has ended": "您的试用已结束", "To continue, please contact info@easyschoolfeesplanner.com.au.": "如需继续使用，请联系 info@easyschoolfeesplanner.com.au。", "Please contact info@easyschoolfeesplanner.com.au.": "请联系 info@easyschoolfeesplanner.com.au。", "We could not reach the service to confirm your sign-up. Please reload this page, or contact info@easyschoolfeesplanner.com.au.": "无法连接服务以确认您的注册。请刷新页面，或联系 info@easyschoolfeesplanner.com.au。", "We could not confirm your sign-up. If you finished the card step, please contact info@easyschoolfeesplanner.com.au.": "无法确认您的注册。如果您已完成银行卡步骤，请联系 info@easyschoolfeesplanner.com.au。", "Enter your sign-in code": "输入您的登录码", "We have emailed a 6-digit code. It works for 10 minutes.": "我们已通过电子邮件发送了一个6位数字码，10分钟内有效。", "6-digit code": "6位数字码", "Send a new code": "重新发送登录码", "Email me a sign-in code instead": "改用电子邮件登录码登录", "Sign up": "注册", "Thank you for trying Easy School Fees Planner. To carry on, choose a plan. Your plan starts straight away, and you can cancel at any time.": "感谢您试用Easy School Fees Planner。要继续使用，请选择一个方案。方案立即生效，您可随时取消。", "Use the same email address you signed up with, and the password you chose.": "请使用您注册时的同一邮箱和您设置的密码。", "Monthly: ": "按月：", "Annual: ": "按年：", "New password (at least 10 characters)": "新密码（至少10个字符）", "Please choose a password of at least 10 characters.": "请设置至少10个字符的密码。", "New here?": "新用户？", "Sign up free": "免费注册", "No licence yet?": "还没有许可？", "Annual:": "按年：", "Monthly:": "按月：", "a year (save": "/年（节省", "%)": "%）", "a month": "/月", "Your subscription has ended": "您的订阅已结束"},lang='en';try{var m=/[?&]lang=(zh|en)/.exec(location.search);if(m){localStorage.setItem('sfp_lang',m[1])}lang=localStorage.getItem('sfp_lang')||'en'}catch(e){}
+  (function(){var Z={"Keep me signed in on this device": "在此设备上保持登录", "Signing you in...": "正在为您登录...", "You have signed out.": "您已退出登录。", "Continue": "继续", "Use a different account": "使用其他账户", "Go to the website": "前往网站", "We could not sign you in automatically. Please sign in.": "无法自动登录，请手动登录。", "Sign in · Easy School Fees Planner": "登录 · Easy School Fees Planner", "One moment": "请稍候", "Checking your details...": "正在核对您的信息……", "Sign in": "登录", "Use the email and password you signed up with.": "请使用您注册时的邮箱和密码。", "Email address": "电子邮箱", "Password": "密码", "Show": "显示", "Hide": "隐藏", "Forgot your password?": "忘记密码？", "Request early access": "申请抢先体验", "Reset your password": "重置密码", "Enter your email address and we will send you a link that works for 30 minutes.": "请输入您的电子邮箱，我们会发送一个30分钟内有效的链接。", "Send the link": "发送链接", "Back to sign in": "返回登录", "Choose a new password": "设置新密码", "Save new password": "保存新密码", "Opening your planner...": "正在打开您的规划器……", "Confirming your card step...": "正在确认您的银行卡步骤……", "Please enter your email and password.": "请输入您的邮箱和密码。", "We could not reach the sign-in service. Please check your connection and try again.": "无法连接登录服务。请检查网络后重试。", "Please enter your email address.": "请输入您的电子邮箱。", "If that email has an account, we have sent a link.": "如果该邮箱已有账户，我们已发送链接。", "Please choose a password of at least 8 characters.": "请设置至少8个字符的密码。", "Your password has been changed. You can sign in now.": "您的密码已更改，现在可以登录。", "The planner could not be opened. Please sign in again.": "无法打开规划器。请重新登录。", "The planner could not be opened. Please try again.": "无法打开规划器。请重试。", "Sign-in did not work. Please try again.": "登录未成功。请重试。", "Your request is with us": "我们已收到您的申请", "Your request was not approved": "您的申请未获批准", "Your trial has ended": "您的试用已结束", "To continue, please contact info@easyschoolfeesplanner.com.au.": "如需继续使用，请联系 info@easyschoolfeesplanner.com.au。", "Please contact info@easyschoolfeesplanner.com.au.": "请联系 info@easyschoolfeesplanner.com.au。", "We could not reach the service to confirm your sign-up. Please reload this page, or contact info@easyschoolfeesplanner.com.au.": "无法连接服务以确认您的注册。请刷新页面，或联系 info@easyschoolfeesplanner.com.au。", "We could not confirm your sign-up. If you finished the card step, please contact info@easyschoolfeesplanner.com.au.": "无法确认您的注册。如果您已完成银行卡步骤，请联系 info@easyschoolfeesplanner.com.au。", "Enter your sign-in code": "输入您的登录码", "We have emailed a 6-digit code. It works for 10 minutes.": "我们已通过电子邮件发送了一个6位数字码，10分钟内有效。", "6-digit code": "6位数字码", "Send a new code": "重新发送登录码", "Email me a sign-in code instead": "改用电子邮件登录码登录", "Sign up": "注册", "Thank you for trying Easy School Fees Planner. To carry on, choose a plan. Your plan starts straight away, and you can cancel at any time.": "感谢您试用Easy School Fees Planner。要继续使用，请选择一个方案。方案立即生效，您可随时取消。", "Use the same email address you signed up with, and the password you chose.": "请使用您注册时的同一邮箱和您设置的密码。", "Monthly: ": "按月：", "Annual: ": "按年：", "New password (at least 10 characters)": "新密码（至少10个字符）", "Please choose a password of at least 10 characters.": "请设置至少10个字符的密码。", "New here?": "新用户？", "Sign up free": "免费注册", "No licence yet?": "还没有许可？", "Annual:": "按年：", "Monthly:": "按月：", "a year (save": "/年（节省", "%)": "%）", "a month": "/月", "Your subscription has ended": "您的订阅已结束"},lang='en';try{var m=/[?&]lang=(zh|en)/.exec(location.search);if(m){localStorage.setItem('sfp_lang',m[1])}lang=localStorage.getItem('sfp_lang')||'en'}catch(e){}
     if(lang!=='zh')return; document.documentElement.lang='zh-Hans';
     function tt(n){var v=n.nodeValue,k=v.trim();if(k&&Z[k]&&!n.__z){n.__z=1;n.nodeValue=v.replace(k,Z[k]);n.__z=0}}
     function walk(r){var w=document.createTreeWalker(r,4,null),n;while((n=w.nextNode()))tt(n)}
@@ -121,17 +128,17 @@
   function post(path,body){return api(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
   // Stay signed in on this device (like the Strava app): a random device token is kept here, and the planner opens straight away from the icon.
   var DKEY='sfp_device_v1', EKEY='sfp_last_email_v1';
-  function dg(m){try{var a=JSON.parse(localStorage.getItem('sfp_diag_v1')||'[]');a.push(new Date().toTimeString().slice(0,8)+' '+m);localStorage.setItem('sfp_diag_v1',JSON.stringify(a.slice(-6)))}catch(e){} showDg()}
-  function showDg(){try{var a=JSON.parse(localStorage.getItem('sfp_diag_v1')||'[]');$('dg').textContent=a.length?('Device check: '+a.join(' | ')):''}catch(e){}}
   function getDev(){try{var d=JSON.parse(localStorage.getItem(DKEY)||'null');return d&&/^[0-9a-f]{64}$/.test(d.t)?d:null}catch(e){return null}}
-  function setDev(t){try{localStorage.setItem(DKEY,JSON.stringify({t:t,at:Date.now()}))}catch(e){}}
+  function setDev(t){try{localStorage.setItem(DKEY,JSON.stringify({t:t,at:Date.now()}));localStorage.removeItem('sfp_locked_v1')}catch(e){}}
+  var LKEY='sfp_locked_v1';
+  function isLocked(){try{return localStorage.getItem(LKEY)==='1'}catch(e){return false}}
+  function setLock(on){try{if(on)localStorage.setItem(LKEY,'1');else localStorage.removeItem(LKEY)}catch(e){}}
   function clearDev(){try{localStorage.removeItem(DKEY)}catch(e){}}
   var phoneOrApp=false; try{phoneOrApp=!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone||/iPhone|iPad|iPod|Android|Mobi/i.test(navigator.userAgent))}catch(e){}
   $('si-keep').checked=phoneOrApp; $('cd-keep').checked=phoneOrApp;   // on by default on a phone or the home-screen app, off on a computer that might be shared
   try{var le=localStorage.getItem(EKEY); if(le&&!$('si-email').value)$('si-email').value=le}catch(e){}
   function resume(d){
     post('/resume',{deviceToken:d.t}).then(function(j){
-      dg('resume HTTP '+(j&&j._status)+' valid='+!!(j&&j.valid)+(j&&j.error?' '+String(j.error).slice(0,50):''));
       if(j&&j.valid&&j.appToken) return loadApp(j.appToken);
       if(j&&j._status===401){ clearDev(); return view('v-signin'); }
       if(j&&(j.pending||j.declined||j.expired)) return handleSignInAnswer(j);
@@ -151,7 +158,6 @@
   }
   function handleSignInAnswer(j,fromSignUp){
     if(j&&j.deviceToken) setDev(j.deviceToken);
-    dg('sign-in valid='+!!(j&&j.valid)+' tick='+($('si-keep').checked?'on':'off')+' token received='+!!(j&&j.deviceToken)+' stored='+!!getDev());
     if(j&&j.valid&&j.appToken) return loadApp(j.appToken);
     if(j&&j.pending) return done('Your request is with us','We review each request personally and will email you when it is approved, usually within one business day. Your trial starts when it is approved. Your card has not been charged. When you hear from us, sign in here. Setting up your family is easiest on a tablet, laptop or computer; your plan can then be opened on your phone from the Cloud.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
     if(j&&j.declined) return done('Your request was not approved',j.error||'Please contact info@easyschoolfeesplanner.com.au.',j.licenceNumber?'Reference: '+j.licenceNumber:'');
@@ -160,6 +166,10 @@
     view('v-signin'); say('si-msg',(j&&j.error)||'Sign-in did not work. Please try again.');
   }
 
+  $('ag-go').addEventListener('click',function(){ var d=getDev(); if(!d){ setLock(false); return view('v-signin') } setLock(false); $('loading-text').textContent='Signing you in...'; view('v-loading'); resume(d) });
+  function fullSignOut(){ var d=getDev(); setLock(false); clearDev(); return d?Promise.race([post('/signout',{deviceToken:d.t}).catch(function(){}),new Promise(function(r){setTimeout(r,1500)})]):Promise.resolve() }   // forgets this phone on the server as well, so the next sign-in needs the email and password
+  $('ag-other').addEventListener('click',function(){ fullSignOut(); view('v-signin'); say('si-msg','') });
+  $('ag-site').addEventListener('click',function(ev){ ev.preventDefault(); var go=function(){location.assign('/')}; fullSignOut().then(go,go) });
   $('si-show').addEventListener('click',function(){var p=$('si-pass'),s=p.type==='password';p.type=s?'text':'password';this.textContent=s?'Hide':'Show'});
   $('to-forgot').addEventListener('click',function(){$('fg-email').value=$('si-email').value;say('fg-msg','');view('v-forgot')});
   $('fg-back').addEventListener('click',function(){view('v-signin')});
@@ -220,10 +230,13 @@
       view('v-signin'); say('si-msg',(j&&j.error)||'We could not confirm your sign-up. If you finished the card step, please contact info@easyschoolfeesplanner.com.au.');
     }).catch(function(){ view('v-signin'); say('si-msg','We could not reach the service to confirm your sign-up. Please reload this page, or contact info@easyschoolfeesplanner.com.au.') });
   }
-  else if(q.get('out')){ history.replaceState(null,'','/app/'); view('v-signin'); say('si-msg','You have signed out.','info'); }
-  else if(dg('opened: saved sign-in '+(getDev()?'found':'NOT found')),getDev()){ $('loading-text').textContent='Signing you in...'; view('v-loading'); resume(getDev()); }
+  else if(q.get('out')||(isLocked()&&getDev())){
+    history.replaceState(null,'','/app/');
+    if(getDev()){ var le2=''; try{le2=localStorage.getItem(EKEY)||''}catch(e){} $('ag-email').textContent=le2; $('ag-email').hidden=!le2; view('v-again'); }   // signed out on this phone: one tap to carry on as the same person
+    else { setLock(false); view('v-signin'); say('si-msg','You have signed out.','info'); }
+  }
+  else if(getDev()){ $('loading-text').textContent='Signing you in...'; view('v-loading'); resume(getDev()); }
   else view('v-signin');
-  showDg();
 })();
 </script>
 <script>try{document.getElementById('yr').textContent=new Date().getFullYear()}catch(e){}</script>
