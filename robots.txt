@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /app/
+Disallow: /try/
 
 Sitemap: https://www.easyschoolfeesplanner.com.au/sitemap.xml

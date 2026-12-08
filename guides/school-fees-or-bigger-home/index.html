@@ -192,6 +192,7 @@
   .dlg .warn{background:#FFF4E0;color:#7A4A06;border-radius:10px;padding:10px 12px;font-size:14.5px;margin:8px 0 0}
   .termsbox{height:170px;overflow:auto;border:1.5px solid #B9CBC7;border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;background:#F7FAF9;margin:6px 0 8px}
   .termsbox p{margin:0 0 8px}.termsbox p.sub{margin-left:16px}
+  .gwrap{margin:10px 0 0}.gor{display:flex;align-items:center;gap:10px;margin:6px 0 10px;color:#51615E;font-size:14px}.gor:before,.gor:after{content:"";flex:1;height:1px;background:#DCE6E3}.gbtn{display:flex;justify-content:center;min-height:44px}.gnote{margin:8px 0 0;font-size:13px;color:#51615E;text-align:center}
   .agree{display:flex;gap:10px;align-items:flex-start;font-weight:500!important;font-size:14.5px!important;margin:6px 0 0!important}
   .agree input{width:22px;height:22px;margin-top:1px;flex:none}
   .dlg .row{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:18px;flex-wrap:wrap}
@@ -391,7 +392,7 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
       <li class="phact"><button type="button" data-sitesh aria-label="Share this website" title="Share this website"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7h14v-7"/></svg></button><a class="mail" href="mailto:info@easyschoolfeesplanner.com.au?subject=Easy%20School%20Fees%20Planner" aria-label="Email us" title="Email us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></a></li>
       <li class="langs" role="group" aria-label="Language"><a href="/guides/school-fees-or-bigger-home/" hreflang="en-AU" lang="en" aria-label="English" title="English" onclick="try{localStorage.setItem('sfp_lang_set','1')}catch(e){}" aria-current="true"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#00247D"/><path d="M0 0l15 10M15 0L0 10" stroke="#fff" stroke-width="2"/><path d="M0 0l15 10M15 0L0 10" stroke="#CF142B" stroke-width=".8"/><path d="M7.5 0v10M0 5h15" stroke="#fff" stroke-width="3.4"/><path d="M7.5 0v10M0 5h15" stroke="#CF142B" stroke-width="2"/><polygon points="7.50,12.20 8.26,14.15 10.35,14.27 8.74,15.60 9.26,17.63 7.50,16.50 5.74,17.63 6.26,15.60 4.65,14.27 6.74,14.15" fill="#fff"/><polygon points="22.00,2.40 22.29,3.20 23.14,3.23 22.48,3.75 22.71,4.57 22.00,4.10 21.29,4.57 21.52,3.75 20.86,3.23 21.71,3.20" fill="#fff"/><polygon points="26.00,6.80 26.29,7.60 27.14,7.63 26.48,8.15 26.71,8.97 26.00,8.50 25.29,8.97 25.52,8.15 24.86,7.63 25.71,7.60" fill="#fff"/><polygon points="22.00,14.80 22.29,15.60 23.14,15.63 22.48,16.15 22.71,16.97 22.00,16.50 21.29,16.97 21.52,16.15 20.86,15.63 21.71,15.60" fill="#fff"/><polygon points="18.00,7.80 18.29,8.60 19.14,8.63 18.48,9.15 18.71,9.97 18.00,9.50 17.29,9.97 17.52,9.15 16.86,8.63 17.71,8.60" fill="#fff"/><polygon points="24.20,10.60 24.41,11.12 24.96,11.15 24.53,11.51 24.67,12.05 24.20,11.75 23.73,12.05 23.87,11.51 23.44,11.15 23.99,11.12" fill="#fff"/></svg></a><a href="/zh/guides/school-fees-or-bigger-home/" hreflang="zh-Hans" lang="zh-Hans" aria-label="中文（简体）" title="中文" onclick="try{localStorage.setItem('sfp_lang_set','1')}catch(e){}"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#DE2910"/><polygon points="5.00,2.00 5.71,4.03 7.85,4.07 6.14,5.37 6.76,7.43 5.00,6.20 3.24,7.43 3.86,5.37 2.15,4.07 4.29,4.03" fill="#FFDE00"/><polygon points="10.94,1.66 10.38,2.11 10.62,2.79 10.01,2.40 9.44,2.83 9.62,2.14 9.04,1.72 9.75,1.68 9.97,1.00 10.22,1.67" fill="#FFDE00"/><polygon points="12.98,4.37 12.28,4.49 12.14,5.19 11.81,4.55 11.10,4.64 11.61,4.13 11.31,3.48 11.94,3.80 12.47,3.32 12.36,4.02" fill="#FFDE00"/><polygon points="13.00,7.20 12.32,7.44 12.31,8.15 11.88,7.58 11.19,7.79 11.60,7.20 11.19,6.61 11.88,6.82 12.31,6.25 12.32,6.96" fill="#FFDE00"/><polygon points="10.98,9.03 10.36,9.38 10.47,10.08 9.94,9.60 9.31,9.92 9.61,9.27 9.10,8.76 9.81,8.85 10.14,8.21 10.28,8.91" fill="#FFDE00"/></svg></a></li>
       <li class="hide-sm" data-signin><a href="/app/?lang=en">Sign in</a></li>
-      <li class="sgn"><a class="btn small" href="#join" data-open-signup>Sign up</a></li>
+      <li class="sgn"><a class="btn small" href="/try/">Try it free</a></li>
       <li class="acct"><a class="acctbtn" href="/app/?lang=en" aria-label="Sign in or sign up" title="Sign in or sign up"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a></li>
       <li><button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></li>
     </ul>
@@ -464,7 +465,7 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
       </div>
       <div style="text-align:right">
         <a class="btn" href="#join" data-open-signup>Sign up</a>
-        <p class="signin-note" data-signin><a href="/app/?lang=en">Already approved? Sign in</a></p>
+        <p class="signin-note" data-signin><a href="/app/?lang=en">Already signed up? Sign in</a></p>
       </div>
     </div>
   </div>
@@ -501,11 +502,11 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
     <div class="su-top"><button type="button" class="su-back" id="su-back" aria-label="Close sign up">&#8249; Back</button><h2 id="su-title">Sign up</h2></div>
     <div class="su-body">
     <fieldset class="planpick" id="su-plans"><legend>Choose how to start</legend>
-      <label data-p="trial"><input type="radio" name="plan" value="trial" checked><span><b>Free trial</b> for <span data-trialdays>7</span> days<small>No payment. We approve each trial by email.</small></span></label>
+      <label data-p="trial"><input type="radio" name="plan" value="trial" checked><span><b>Free trial</b> for <span data-trialdays>7</span> days<small>No payment. Starts straight away.</small></span></label>
       <label data-p="annual"><input type="radio" name="plan" value="annual"><span><b>Annual</b> <span data-price="annual">A$129</span> a year<small>Save <span data-saving>46</span>%. Cancel any time.</small></span></label>
       <label data-p="monthly"><input type="radio" name="plan" value="monthly"><span><b>Monthly</b> <span data-price="monthly">A$19.99</span> a month<small>Cancel any time.</small></span></label>
     </fieldset>
-    <p class="sub" id="su-sub" data-trial="Tell us who you are and confirm your details with a card. <strong>No money is taken.</strong> We approve each request by email. <strong>This trial is free and provides full access for <span data-trialdays>7</span> days.</strong>" data-paid="Tell us who you are, accept the subscription terms, then pay on Stripe&rsquo;s secure page. Your plan starts straight away.">Tell us who you are and confirm your details with a card. <strong>No money is taken.</strong> We approve each request by email. <strong>This trial is free and provides full access for <span data-trialdays>7</span> days.</strong></p>
+    <p class="sub" id="su-sub" data-trial="Tell us who you are and confirm your details with a card. <strong>No money is taken.</strong> Your trial starts straight away. <strong>This trial is free and provides full access for <span data-trialdays>7</span> days.</strong>" data-paid="Tell us who you are, accept the subscription terms, then pay on Stripe&rsquo;s secure page. Your plan starts straight away.">Tell us who you are and confirm your details with a card. <strong>No money is taken.</strong> Your trial starts straight away. <strong>This trial is free and provides full access for <span data-trialdays>7</span> days.</strong></p>
     <label for="su-name">Your name</label>
     <input id="su-name" type="text" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="100" required>
     <label for="su-email">Email address</label>
@@ -513,7 +514,7 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
     <div id="su-dup" class="warn" hidden></div>
     <label for="su-pass">Choose a password (at least 10 characters)</label>
     <div class="pwrow"><input id="su-pass" type="password" name="password" autocomplete="new-password" enterkeyhint="go" minlength="10" maxlength="200" required><button type="button" id="su-show" aria-label="Show password">Show</button></div>
-    <p class="hint" id="su-hint" data-trial="You will use this email and password to sign in once your request is approved." data-paid="You will use this email and password to sign in. If you already have a trial, use the same email and the password you chose then.">You will use this email and password to sign in once your request is approved.</p>
+    <p class="hint" id="su-hint" data-trial="You will use this email and password to sign in. Or choose Continue with Google below." data-paid="You will use this email and password to sign in. If you already have a trial, use the same email and the password you chose then.">You will use this email and password to sign in. Or choose Continue with Google below.</p>
     <div id="su-terms-store" hidden>
     <div id="su-trial-terms">
     <label for="su-terms-box">Trial terms (version 2026-12-01)</label>
@@ -561,6 +562,7 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
     <div id="su-err" class="err" role="alert" hidden></div>
     </div>
     <div class="row su-foot"><button type="button" class="btn ghost" id="su-cancel">Cancel</button><button type="submit" class="btn" id="su-go">Continue</button></div>
+    <div id="su-google" class="gwrap" hidden><p class="gor"><span>or</span></p><div id="su-gbtn" class="gbtn"></div><p class="gnote">Tick the box above first. We only receive your name and email address from Google.</p></div>
   </form>
 </dialog>
 <script>
@@ -621,6 +623,22 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
       show('su-err',(j&&j.error)||'Something went wrong. Please try again.');
     }).catch(function(){ go.disabled=false; go.textContent=goLabel(); show('su-err','We could not reach the sign-up service. Please check your connection and try again.') });
   });
+
+  // V0.22: Continue with Google. The Worker checks Google's signed token; we never see a Google password. Shown only once the Worker has a client id.
+  function gsi(cb){ if(window.google&&google.accounts&&google.accounts.id) return cb(); var s=document.createElement('script'); s.src='https://accounts.google.com/gsi/client'; s.async=true; s.onload=cb; document.head.appendChild(s) }
+  function onGoogle(resp){
+    show('su-err',''); var paid=plan!=='trial';
+    if(!$('su-agree').checked) return show('su-err','Please tick the box to accept the '+(paid?'subscription':'trial')+' terms, then choose Continue with Google again.');
+    var go=$('su-go'); go.disabled=true; go.textContent='One moment...';
+    var req=paid?post('/create-subscription-session',{ref:REF,plan:plan,googleCredential:resp.credential,subTermsAccepted:true,subTermsVersion:SUB_TERMS_VERSION,successUrl:location.origin+'/app/',cancelUrl:location.origin+'/#plans'})
+      :post('/create-trial-session',{ref:REF,googleCredential:resp.credential,trialTermsAccepted:true,trialTermsVersion:TRIAL_TERMS_VERSION,successUrl:location.origin+'/app/',cancelUrl:location.origin+'/#join'});
+    req.then(function(j){ if(j&&j.url){ location.href=j.url; return } go.disabled=false; go.textContent=goLabel(); show('su-err',(j&&j.error)||'Something went wrong. Please try again.') })
+      .catch(function(){ go.disabled=false; go.textContent=goLabel(); show('su-err','We could not reach the sign-up service. Please check your connection and try again.') });
+  }
+  fetch(WORKER+'/google-config').then(function(r){return r.json()}).then(function(j){
+    if(!j||!j.clientId) return; $('su-google').hidden=false;
+    gsi(function(){ google.accounts.id.initialize({client_id:j.clientId,callback:onGoogle,ux_mode:'popup'}); google.accounts.id.renderButton($('su-gbtn'),{theme:'outline',size:'large',text:'continue_with',shape:'pill',width:300}) });
+  }).catch(function(){});
   if(location.hash==='#join' && /[?&]cancelled/.test(location.search)) open();
   if(/[?&]signup=1/.test(location.search)) open();   // the sign-in page's Sign up button
   var qp=/[?&]subscribe=(monthly|annual)/.exec(location.search); if(qp) open(null,qp[1]);   // the planner's trial banner links here
