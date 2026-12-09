@@ -117,8 +117,6 @@
 </main>
 <script>
 (function(){
-  // V0.22.02: coming back from Easy Budgeting. This page tidies the address bar before the planner opens, so keep the return details for the planner (same tab only).
-  try{var eq0=new URLSearchParams(location.search); if(eq0.get('eb_code')||eq0.get('eb_error')) sessionStorage.setItem('sfp.ebReturn',location.search)}catch(e){}
   var WORKER='https://purple-mountain-ecf7.guy-h-hinton.workers.dev'.replace(/\/+$/,'');   // the deployed Worker address: no slash on the end
   var $=function(i){return document.getElementById(i)}, VIEWS=['v-loading','v-signin','v-again','v-forgot','v-reset','v-code','v-plans','v-done'];
   // Language: the website passes ?lang=zh (or en); the planner opens in the same language.
