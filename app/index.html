@@ -117,6 +117,8 @@
 </main>
 <script>
 (function(){
+  // V0.22.02: coming back from Easy Budgeting. This page tidies the address bar before the planner opens, so keep the return details for the planner (same tab only).
+  try{var eq0=new URLSearchParams(location.search); if(eq0.get('eb_code')||eq0.get('eb_error')) sessionStorage.setItem('sfp.ebReturn',location.search)}catch(e){}
   var WORKER='https://purple-mountain-ecf7.guy-h-hinton.workers.dev'.replace(/\/+$/,'');   // the deployed Worker address: no slash on the end
   var $=function(i){return document.getElementById(i)}, VIEWS=['v-loading','v-signin','v-again','v-forgot','v-reset','v-code','v-plans','v-done'];
   // Language: the website passes ?lang=zh (or en); the planner opens in the same language.
@@ -153,12 +155,13 @@
   function done(title,body,ref){$('dn-title').textContent=title;$('dn-body').textContent=body;$('dn-ref').textContent=ref||'';view('v-done')}
 
   // Hand over to the app: the Worker returns the app page only for a signed-in, approved, unexpired licence.
+  function ebTok(){try{var o=JSON.parse(sessionStorage.getItem('sfp.ebTok')||'null'); sessionStorage.removeItem('sfp.ebTok'); return o&&o.t&&Date.now()-o.at<9*60*1000?o.t:''}catch(e){return ''}}
   function loadApp(token){
     $('loading-text').textContent='Opening your planner...'; view('v-loading');
     fetch(WORKER+'/app?t='+encodeURIComponent(token)).then(function(r){
       if(!r.ok) return r.json().catch(function(){return {}}).then(function(j){throw new Error(j.error||'The planner could not be opened. Please sign in again.')});
       return r.text();
-    }).then(function(html){ history.replaceState(null,'','/app/'); document.open(); document.write(html); document.close(); })
+    }).then(function(html){ try{sessionStorage.setItem('sfp.ebTok',JSON.stringify({t:token,at:Date.now()}))}catch(e){} history.replaceState(null,'','/app/'); document.open(); document.write(html); document.close(); })
     .catch(function(e){ view('v-signin'); say('si-msg',e.message||'The planner could not be opened. Please try again.') });
   }
   function handleSignInAnswer(j,fromSignUp){
@@ -227,7 +230,7 @@
   }).catch(function(){});
 
   // What brought them here?
-  var q=new URLSearchParams(location.search);
+  var q=new URLSearchParams(location.search), etk=(q.get('eb_code')||q.get('eb_error'))?ebTok():'';
   if(q.get('reset')){ resetToken=q.get('reset'); view('v-reset'); }
   else if(q.get('session_id') && q.get('entry')==='subscribe'){
     $('loading-text').textContent='Confirming your payment...';
@@ -245,6 +248,7 @@
       view('v-signin'); say('si-msg',(j&&j.error)||'We could not confirm your sign-up. If you finished the card step, please contact info@easyschoolfeesplanner.com.au.');
     }).catch(function(){ view('v-signin'); say('si-msg','We could not reach the service to confirm your sign-up. Please reload this page, or contact info@easyschoolfeesplanner.com.au.') });
   }
+  else if(etk){ loadApp(etk) }   // back from Easy Budgeting in the same tab: reopen the planner without asking for the password again (the token only lasts 10 minutes)
   else if(q.get('out')||(isLocked()&&getDev())){
     history.replaceState(null,'','/app/');
     if(getDev()){ var le2=''; try{le2=localStorage.getItem(EKEY)||''}catch(e){} $('ag-email').textContent=le2; $('ag-email').hidden=!le2; view('v-again'); }   // signed out on this phone: one tap to carry on as the same person
