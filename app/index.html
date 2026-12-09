@@ -116,6 +116,9 @@
   <p class="foot" style="font-size:12px;margin-top:22px">&copy; <span id="yr">2026</span> ABN 30 408 209 039 trading as Easy School Fees Planner. All rights reserved.</p>
 </main>
 <script>
+(function(){try{if(localStorage.getItem('sfpNoCount')==='1')return;var d=localStorage.getItem('sfp_dev');if(!d){d='';var a='abcdefghijklmnopqrstuvwxyz0123456789',r=new Uint8Array(20);(window.crypto||window.msCrypto).getRandomValues(r);for(var i=0;i<20;i++)d+=a[r[i]%36];localStorage.setItem('sfp_dev',d)}var t=new Date().toISOString().slice(0,10);if(localStorage.getItem('sfp_hit')===t)return;localStorage.setItem('sfp_hit',t);fetch('https://purple-mountain-ecf7.guy-h-hinton.workers.dev/hit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({d:d}),keepalive:true}).catch(function(){})}catch(e){}})();
+</script>
+<script>
 (function(){
   // V0.22.02: coming back from Easy Budgeting. This page tidies the address bar before the planner opens, so keep the return details for the planner (same tab only).
   try{var eq0=new URLSearchParams(location.search); if(eq0.get('eb_code')||eq0.get('eb_error')) sessionStorage.setItem('sfp.ebReturn',location.search)}catch(e){}

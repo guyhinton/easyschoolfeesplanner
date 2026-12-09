@@ -386,6 +386,10 @@
 (function(){try{var q=location.search;if(/[?&]nocount=1/.test(q))localStorage.setItem('sfpNoCount','1');else if(/[?&]nocount=0/.test(q))localStorage.removeItem('sfpNoCount');if(localStorage.getItem('sfpNoCount')==='1')return}catch(e){}
 var s=document.createElement('script');s.type='module';s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "324a0b0f531246cb9094e431df58110c"}');document.head.appendChild(s)})();
 </script>
+<!-- Own anonymous visitor count: a random code this browser makes for itself, sent once a day, so the owner's Sign-ups screen can show how many different browsers came. No name, email or IP address is kept. Off for the owner (sfpNoCount). -->
+<script>
+(function(){try{if(localStorage.getItem('sfpNoCount')==='1')return;var d=localStorage.getItem('sfp_dev');if(!d){d='';var a='abcdefghijklmnopqrstuvwxyz0123456789',r=new Uint8Array(20);(window.crypto||window.msCrypto).getRandomValues(r);for(var i=0;i<20;i++)d+=a[r[i]%36];localStorage.setItem('sfp_dev',d)}var t=new Date().toISOString().slice(0,10);if(localStorage.getItem('sfp_hit')===t)return;localStorage.setItem('sfp_hit',t);fetch('https://purple-mountain-ecf7.guy-h-hinton.workers.dev/hit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({d:d}),keepalive:true}).catch(function(){})}catch(e){}})();
+</script>
 <!-- End Cloudflare Web Analytics -->
 </head>
 <body>
