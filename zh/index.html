@@ -291,6 +291,24 @@
   .feemsg{padding:16px 18px;border-radius:14px;background:#FFF6EC;border:1px solid #F4D9B8;margin:0}
   .feemsg .btn{margin-top:10px}
   @media (max-width:760px){.trygrid{grid-template-columns:1fr}.feecard{padding:16px}.feetbl{font-size:14px}.feetbl td,.feetbl th{padding:7px 5px}}
+
+  .boardgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:clamp(20px,3vw,44px);align-items:center}
+  .boardpic{margin:0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(15,95,92,.10)}
+  .boardpic figcaption{font-weight:700;font-size:15px;margin:0 0 8px}
+  .boardscroll{overflow-x:auto}
+  .boardpic table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+  .boardpic th,.boardpic td{padding:7px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #EEF3F2}
+  .boardpic th[scope=row]{text-align:left;font-weight:500;color:var(--muted)}
+  .boardpic tr.bh th{background:var(--brand);color:#fff;font-weight:600;border:0}
+  .boardpic tr.bh th:first-child{border-radius:6px 0 0 0}.boardpic tr.bh th:last-child{border-radius:0 6px 0 0}
+  .boardpic tr.bh th.tt{background:#C0392B}
+  .boardpic tr.c1 td,.boardpic tr.c1 th{background:#E3F1EF}.boardpic tr.c2 td,.boardpic tr.c2 th{background:#FDEBDD}
+  .boardpic tr.tf td,.boardpic tr.tf th{background:#DDEFA6;color:var(--ink);font-weight:600}
+  .boardpic tr.lf td,.boardpic tr.lf th{font-weight:700;color:var(--ink)}
+  .boardpic td.tt{background:#FDE0D2;color:#9B3A12}
+  .boardnote{font-size:12px;color:var(--muted);margin:8px 0 0}
+  .boardgrid>*{min-width:0}.boardpic tr.bh th:first-child{text-align:left}
+  @media (max-width:760px){.boardgrid{grid-template-columns:minmax(0,1fr)}.boardpic table{font-size:12px;min-width:0}.boardpic th,.boardpic td{padding:6px 4px}.boardpic th[scope=row]{white-space:normal;line-height:1.25;width:34%}.boardpic tr>:nth-child(2){display:none}.boardpic tr.ag{display:none}}
 </style>
 <style>
   html{scroll-padding-top:96px}
@@ -448,6 +466,21 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
       <p class="tryfine">澳大利亚学校。学费取自各学校自己公布的收费表。附近学校根据您的大致位置推荐，我们不会保存该位置。</p>
     </div>
     <div id="try-out" aria-live="polite"></div>
+  </div>
+</section>
+<section id="board">
+  <div class="wrap boardgrid">
+    <div>
+      <p class="eyebrow">一页看全</p>
+      <h2>学费与您的下一套房，逐年一览</h2>
+      <p class="lead" style="font-size:17px">这是视频中 John 和 Jane 一家的规划。橙色年份表示资金吃紧：May 在 2029 年入学，第二份学费随之而来。把新房拖到另一年，所有数字立即更新。</p>
+      <p><a class="btn" href="/try/">免费试用</a></p>
+    </div>
+    <figure class="boardpic" role="group" aria-label="John 和 Jane 的规划板">
+      <figcaption>John 和 Jane 的规划板</figcaption>
+      <div class="boardscroll"><table><tr class="bh"><th scope="col">年份</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col" class="tt">2029</th><th scope="col" class="tt">2030</th><th scope="col" class="tt">2031</th></tr><tr class="ag"><th scope="row">John 和 Jane 的年龄</th><td>41 / 39</td><td>42 / 40</td><td>43 / 41</td><td>44 / 42</td><td>45 / 43</td></tr><tr class="c1"><th scope="row">Michael 的学费</th><td>$8.6k</td><td>$9.0k</td><td>$9.3k</td><td>$9.7k</td><td>$10.1k</td></tr><tr class="c2"><th scope="row">May 的学费</th><td></td><td></td><td>$30.1k</td><td>$31.4k</td><td>$32.6k</td></tr><tr class="tf"><th scope="row">学费合计</th><td>$8.6k</td><td>$9.0k</td><td>$39.5k</td><td>$41.1k</td><td>$42.7k</td></tr><tr><th scope="row">家庭税后收入</th><td>$157.3k</td><td>$161.7k</td><td>$165.9k</td><td>$170.3k</td><td>$174.9k</td></tr><tr><th scope="row">房贷还款</th><td>$44.4k</td><td>$44.4k</td><td>$44.4k</td><td>$44.4k</td><td>$44.4k</td></tr><tr class="lf"><th scope="row">付完学费后所余</th><td>$30.1k</td><td>$31.9k</td><td class="tt">$3.4k</td><td class="tt">$3.8k</td><td class="tt">$4.3k</td></tr></table></div>
+      <p class="boardnote">示例家庭，数字为虚构。按今天的美元计，已四舍五入。</p>
+    </figure>
   </div>
 </section>
 <section id="how">

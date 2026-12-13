@@ -291,6 +291,24 @@
   .feemsg{padding:16px 18px;border-radius:14px;background:#FFF6EC;border:1px solid #F4D9B8;margin:0}
   .feemsg .btn{margin-top:10px}
   @media (max-width:760px){.trygrid{grid-template-columns:1fr}.feecard{padding:16px}.feetbl{font-size:14px}.feetbl td,.feetbl th{padding:7px 5px}}
+
+  .boardgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:clamp(20px,3vw,44px);align-items:center}
+  .boardpic{margin:0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(15,95,92,.10)}
+  .boardpic figcaption{font-weight:700;font-size:15px;margin:0 0 8px}
+  .boardscroll{overflow-x:auto}
+  .boardpic table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+  .boardpic th,.boardpic td{padding:7px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #EEF3F2}
+  .boardpic th[scope=row]{text-align:left;font-weight:500;color:var(--muted)}
+  .boardpic tr.bh th{background:var(--brand);color:#fff;font-weight:600;border:0}
+  .boardpic tr.bh th:first-child{border-radius:6px 0 0 0}.boardpic tr.bh th:last-child{border-radius:0 6px 0 0}
+  .boardpic tr.bh th.tt{background:#C0392B}
+  .boardpic tr.c1 td,.boardpic tr.c1 th{background:#E3F1EF}.boardpic tr.c2 td,.boardpic tr.c2 th{background:#FDEBDD}
+  .boardpic tr.tf td,.boardpic tr.tf th{background:#DDEFA6;color:var(--ink);font-weight:600}
+  .boardpic tr.lf td,.boardpic tr.lf th{font-weight:700;color:var(--ink)}
+  .boardpic td.tt{background:#FDE0D2;color:#9B3A12}
+  .boardnote{font-size:12px;color:var(--muted);margin:8px 0 0}
+  .boardgrid>*{min-width:0}.boardpic tr.bh th:first-child{text-align:left}
+  @media (max-width:760px){.boardgrid{grid-template-columns:minmax(0,1fr)}.boardpic table{font-size:12px;min-width:0}.boardpic th,.boardpic td{padding:6px 4px}.boardpic th[scope=row]{white-space:normal;line-height:1.25;width:34%}.boardpic tr>:nth-child(2){display:none}.boardpic tr.ag{display:none}}
 </style>
 <style>
   html{scroll-padding-top:96px}

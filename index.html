@@ -291,6 +291,24 @@
   .feemsg{padding:16px 18px;border-radius:14px;background:#FFF6EC;border:1px solid #F4D9B8;margin:0}
   .feemsg .btn{margin-top:10px}
   @media (max-width:760px){.trygrid{grid-template-columns:1fr}.feecard{padding:16px}.feetbl{font-size:14px}.feetbl td,.feetbl th{padding:7px 5px}}
+
+  .boardgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:clamp(20px,3vw,44px);align-items:center}
+  .boardpic{margin:0;background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(15,95,92,.10)}
+  .boardpic figcaption{font-weight:700;font-size:15px;margin:0 0 8px}
+  .boardscroll{overflow-x:auto}
+  .boardpic table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+  .boardpic th,.boardpic td{padding:7px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid #EEF3F2}
+  .boardpic th[scope=row]{text-align:left;font-weight:500;color:var(--muted)}
+  .boardpic tr.bh th{background:var(--brand);color:#fff;font-weight:600;border:0}
+  .boardpic tr.bh th:first-child{border-radius:6px 0 0 0}.boardpic tr.bh th:last-child{border-radius:0 6px 0 0}
+  .boardpic tr.bh th.tt{background:#C0392B}
+  .boardpic tr.c1 td,.boardpic tr.c1 th{background:#E3F1EF}.boardpic tr.c2 td,.boardpic tr.c2 th{background:#FDEBDD}
+  .boardpic tr.tf td,.boardpic tr.tf th{background:#DDEFA6;color:var(--ink);font-weight:600}
+  .boardpic tr.lf td,.boardpic tr.lf th{font-weight:700;color:var(--ink)}
+  .boardpic td.tt{background:#FDE0D2;color:#9B3A12}
+  .boardnote{font-size:12px;color:var(--muted);margin:8px 0 0}
+  .boardgrid>*{min-width:0}.boardpic tr.bh th:first-child{text-align:left}
+  @media (max-width:760px){.boardgrid{grid-template-columns:minmax(0,1fr)}.boardpic table{font-size:12px;min-width:0}.boardpic th,.boardpic td{padding:6px 4px}.boardpic th[scope=row]{white-space:normal;line-height:1.25;width:34%}.boardpic tr>:nth-child(2){display:none}.boardpic tr.ag{display:none}}
 </style>
 <style>
   html{scroll-padding-top:96px}
@@ -448,6 +466,21 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
       <p class="tryfine">Australian schools. Fees are read from each school's own published fee schedule. Nearby schools are suggested from your approximate location, which we do not keep.</p>
     </div>
     <div id="try-out" aria-live="polite"></div>
+  </div>
+</section>
+<section id="board">
+  <div class="wrap boardgrid">
+    <div>
+      <p class="eyebrow">See it on one page</p>
+      <h2>Your school fees and your next home, year by year</h2>
+      <p class="lead" style="font-size:17px">This is John and Jane's plan, the family in our video. The orange years are where the money runs tight: May starts school in 2029 and a second set of fees arrives. Drag the new home to a different year and every figure updates.</p>
+      <p><a class="btn" href="/try/">Try it free</a></p>
+    </div>
+    <figure class="boardpic" role="group" aria-label="John and Jane's Planning Board">
+      <figcaption>John and Jane's Planning Board</figcaption>
+      <div class="boardscroll"><table><tr class="bh"><th scope="col">Year</th><th scope="col">2027</th><th scope="col">2028</th><th scope="col" class="tt">2029</th><th scope="col" class="tt">2030</th><th scope="col" class="tt">2031</th></tr><tr class="ag"><th scope="row">John and Jane, age</th><td>41 / 39</td><td>42 / 40</td><td>43 / 41</td><td>44 / 42</td><td>45 / 43</td></tr><tr class="c1"><th scope="row">Michael's school fees</th><td>$8.6k</td><td>$9.0k</td><td>$9.3k</td><td>$9.7k</td><td>$10.1k</td></tr><tr class="c2"><th scope="row">May's school fees</th><td></td><td></td><td>$30.1k</td><td>$31.4k</td><td>$32.6k</td></tr><tr class="tf"><th scope="row">Total school fees</th><td>$8.6k</td><td>$9.0k</td><td>$39.5k</td><td>$41.1k</td><td>$42.7k</td></tr><tr><th scope="row">Household income after tax</th><td>$157.3k</td><td>$161.7k</td><td>$165.9k</td><td>$170.3k</td><td>$174.9k</td></tr><tr><th scope="row">Home loan repayments</th><td>$44.4k</td><td>$44.4k</td><td>$44.4k</td><td>$44.4k</td><td>$44.4k</td></tr><tr class="lf"><th scope="row">Left after school fees</th><td>$30.1k</td><td>$31.9k</td><td class="tt">$3.4k</td><td class="tt">$3.8k</td><td class="tt">$4.3k</td></tr></table></div>
+      <p class="boardnote">An example family with made-up figures. In today's dollars, rounded.</p>
+    </figure>
   </div>
 </section>
 <section id="how">
