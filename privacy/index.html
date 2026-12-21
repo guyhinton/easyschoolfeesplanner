@@ -406,7 +406,7 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
 </script>
 <!-- Own anonymous visitor count: a random code this browser makes for itself, sent once a day, so the owner's Sign-ups screen can show how many different browsers came. No name, email or IP address is kept. Off for the owner (sfpNoCount). -->
 <script>
-(function(){try{if(localStorage.getItem('sfpNoCount')==='1')return;var d=localStorage.getItem('sfp_dev');if(!d){d='';var a='abcdefghijklmnopqrstuvwxyz0123456789',r=new Uint8Array(20);(window.crypto||window.msCrypto).getRandomValues(r);for(var i=0;i<20;i++)d+=a[r[i]%36];localStorage.setItem('sfp_dev',d)}var t=new Date().toISOString().slice(0,10);if(localStorage.getItem('sfp_hit')===t)return;localStorage.setItem('sfp_hit',t);fetch('https://purple-mountain-ecf7.guy-h-hinton.workers.dev/hit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({d:d}),keepalive:true}).catch(function(){})}catch(e){}})();
+(function(){try{if(localStorage.getItem('sfpNoCount')==='1')return;var d=localStorage.getItem('sfp_dev');if(!d){d='';var a='abcdefghijklmnopqrstuvwxyz0123456789',r=new Uint8Array(20);(window.crypto||window.msCrypto).getRandomValues(r);for(var i=0;i<20;i++)d+=a[r[i]%36];localStorage.setItem('sfp_dev',d)}var t=new Date().toISOString().slice(0,10),q=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean),z='';if(q[0]==='zh'){z='zh-';q.shift()}var p=q[0]||'home';if(!/^(home|how-it-works|guides|schools|pricing|privacy|faq|try|refer|invite|training|app)$/.test(p))p='other';if(p==='app')p='signin';p=z+p;var s;try{s=JSON.parse(localStorage.getItem('sfp_pg')||'{}')}catch(e){s={}}if(s.t!==t)s={t:t,p:[]};if(s.p.indexOf(p)>=0)return;s.p.push(p);localStorage.setItem('sfp_pg',JSON.stringify(s));fetch('https://purple-mountain-ecf7.guy-h-hinton.workers.dev/hit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({d:d,p:p}),keepalive:true}).catch(function(){})}catch(e){}})();
 </script>
 <!-- End Cloudflare Web Analytics -->
 </head>
@@ -437,7 +437,7 @@ var s=document.createElement('script');s.type='module';s.src='https://static.clo
       <div class="card"><h3>On your device</h3><p>Your plan is kept in your browser, so we cannot see your incomes, fees or savings. An optional cloud copy is encrypted with your own passphrase.</p></div>
       <div class="card"><h3>Safe sign-in</h3><p>Everything is sent over HTTPS, and passwords are stored only as salted hashes.</p></div>
       <div class="card"><h3>Cards via Stripe</h3><p>Stripe runs the card step. We never see your card number, and the trial costs $0.</p></div>
-      <div class="card"><h3>Only what we need</h3><p>We hold your name, email address, licence dates and when you last opened the planner. Nothing about your plan or children. The visitor count uses a random code your browser makes for itself, never your name, email or IP address.</p></div>
+      <div class="card"><h3>Only what we need</h3><p>We hold your name, email address, licence dates and when you last opened the planner. Nothing about your plan or children. The visitor count uses a random code your browser makes for itself, never your name, email or IP address. We also count which pages and planner screens are opened, once per browser a day, and never what is in your plan.</p></div>
       <div class="card"><h3>The assistant sees no figures</h3><p>The Planner Assistant answers questions about how to model a scenario. Your plan's numbers are never sent to it.</p></div>
     </div>
   </div>
