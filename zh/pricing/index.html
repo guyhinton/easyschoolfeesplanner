@@ -6,9 +6,9 @@
 
 <script>try{if(Math.min(screen.width,screen.height)<600)document.documentElement.classList.add('phone')}catch(e){}try{localStorage.setItem('sfp_lang','zh')}catch(e){}</script>
 <title>价格：2027 年推出 | Easy School Fees Planner</title>
-<meta name="description" content="Easy School Fees Planner 将于 2027 年开放。请登记您的兴趣，开放时我们会发邮件通知您。目前不会收取任何费用。">
+<meta name="description" content="方案和价格将于 2027 年开放。现在登记您的兴趣，我们会发邮件给您一个链接，立即开始 7 天免费试用。不收取任何费用。">
 <meta property="og:title" content="价格：2027 年推出 | Easy School Fees Planner">
-<meta property="og:description" content="Easy School Fees Planner 将于 2027 年开放。请登记您的兴趣，开放时我们会发邮件通知您。目前不会收取任何费用。">
+<meta property="og:description" content="方案和价格将于 2027 年开放。现在登记您的兴趣，我们会发邮件给您一个链接，立即开始 7 天免费试用。不收取任何费用。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.easyschoolfeesplanner.com.au/zh/pricing/">
 <meta property="og:locale" content="zh_CN">
@@ -430,6 +430,8 @@ dialog#register .rtop h2{margin:0;color:var(--brand);font-size:24px;flex:1}
 dialog#register .rx{border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}
 @media (max-width:1100px),(pointer:coarse){dialog#register{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;box-shadow:none;background:#fff}dialog#register .dlg{max-height:none;height:100%;padding:calc(12px + env(safe-area-inset-top)) 20px 24px}}
 @media (max-width:1260px){.nav .pills a[href$="/privacy/"]{display:none}}
+#su-topaid{display:none!important}
+.trialnote{margin:12px 0 0;color:var(--brand);font-weight:700;font-size:16px}
 </style></head>
 <body>
 
@@ -450,13 +452,13 @@ dialog#register .rx{border:0;background:transparent;font-size:28px;line-height:1
 </header>
 
 <main id="top">
-<section id="plans"><div class="wrap"><p class="eyebrow">价格</p><h1 class="pg">2027 年推出</h1><p class="intro">Easy School Fees Planner 将于 2027 年开放。请登记您的兴趣，开放时我们会发邮件通知您。目前不会收取任何费用。</p><div class="regcard"><form class="regform" novalidate><fieldset class="regpick"><legend style="font-weight:600;font-size:14px;margin-bottom:6px">您更倾向哪种方案？</legend><label class="on"><input type="radio" name="rplan" value="annual" checked><span>年付<small>每年付款一次，最划算</small></span></label><label><input type="radio" name="rplan" value="monthly"><span>月付<small>按月付款</small></span></label><label><input type="radio" name="rplan" value="unsure"><span>暂时不确定<small>两种都想了解</small></span></label></fieldset><label class="l" for="reg-email-pg">电子邮箱</label><input id="reg-email-pg" type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required><div class="rerr" role="alert" hidden></div><button type="submit" class="btn">登记我的兴趣</button><p class="rnote">我们只会用您的邮箱通知您产品上线，目前不收取任何费用。</p></form></div></div></section>
+<section id="plans"><div class="wrap"><p class="eyebrow">价格</p><h1 class="pg">2027 年推出</h1><p class="intro">方案和价格将于 2027 年开放。现在登记您的兴趣，我们会发邮件给您一个链接，立即开始 7 天免费试用。不收取任何费用。</p><div class="regcard"><form class="regform" novalidate><fieldset class="regpick"><legend style="font-weight:600;font-size:14px;margin-bottom:6px">您更倾向哪种方案？</legend><label class="on"><input type="radio" name="rplan" value="annual" checked><span>年付<small>每年付款一次，最划算</small></span></label><label><input type="radio" name="rplan" value="monthly"><span>月付<small>按月付款</small></span></label><label><input type="radio" name="rplan" value="unsure"><span>暂时不确定<small>两种都想了解</small></span></label></fieldset><label class="l" for="reg-email-pg">电子邮箱</label><input id="reg-email-pg" type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required><div class="rerr" role="alert" hidden></div><button type="submit" class="btn">登记我的兴趣</button><p class="rnote">我们只会用您的邮箱发送试用链接并通知您产品上线。试用需要绑定银行卡以确认身份，但不会扣款。</p></form></div></div></section>
 <section id="join">
   <div class="wrap">
     <div class="join">
       <div>
         <h2>明智规划，给孩子最好的起点。</h2>
-        <p>Easy School Fees Planner 将于 2027 年开放。请登记您的兴趣，开放时我们会发邮件通知您。</p>
+        <p>登记您的兴趣，立即开始 7 天免费试用。方案和价格将于 2027 年开放。</p>
       </div>
       <div style="text-align:right">
         <a class="btn" href="#join" data-register>登记我的兴趣</a>
@@ -667,8 +669,8 @@ m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'
 document.querySelectorAll('[data-sitesh]').forEach(function(b){b.addEventListener('click',function(){var d={title:t[0],text:t[1],url:u};if(navigator.share){navigator.share(d).catch(function(e){if(e&&e.name==='AbortError')return;cp()});return}cp();function cp(){try{navigator.clipboard.writeText(u).then(function(){toast(t[2])},function(){toast(t[3])})}catch(e){toast(t[3])}}})})})();</script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 
-<dialog id="register" aria-labelledby="reg-title"><div class="dlg"><div class="rtop"><h2 id="reg-title">登记您的兴趣</h2><button type="button" class="rx" aria-label="关闭">&times;</button></div><form class="regform" novalidate><p class="sub" style="margin:0 0 6px;color:var(--muted);font-size:15px">Easy School Fees Planner 将于 2027 年开放。请选择您希望的方案，开放时我们会发邮件通知您。目前不会收取任何费用。</p><fieldset class="regpick"><legend style="font-weight:600;font-size:14px;margin-bottom:6px">您更倾向哪种方案？</legend><label class="on"><input type="radio" name="rplan" value="annual" checked><span>年付<small>每年付款一次，最划算</small></span></label><label><input type="radio" name="rplan" value="monthly"><span>月付<small>按月付款</small></span></label><label><input type="radio" name="rplan" value="unsure"><span>暂时不确定<small>两种都想了解</small></span></label></fieldset><label class="l" for="reg-email">电子邮箱</label><input id="reg-email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required><div class="rerr" role="alert" hidden></div><button type="submit" class="btn">登记我的兴趣</button><p class="rnote">我们只会用您的邮箱通知您产品上线，目前不收取任何费用。</p></form></div></dialog><script id="reg-js">(function(){
-var W='https://purple-mountain-ecf7.guy-h-hinton.workers.dev',LANG="zh",S={"bad": "请输入有效的电子邮箱。", "fail": "暂时无法保存，请稍后再试。", "busy": "正在保存...", "btn": "登记我的兴趣", "ok_h": "谢谢，您已登记", "ok_p": "Easy School Fees Planner 于 2027 年开放时，我们会发邮件通知您。"};
+<dialog id="register" aria-labelledby="reg-title"><div class="dlg"><div class="rtop"><h2 id="reg-title">登记您的兴趣</h2><button type="button" class="rx" aria-label="关闭">&times;</button></div><form class="regform" novalidate><p class="sub" style="margin:0 0 6px;color:var(--muted);font-size:15px">立即登记，我们会发邮件给您一个链接，开始 7 天免费试用。方案和价格将于 2027 年开放，请告诉我们您更倾向哪种方案。目前不会收取任何费用。</p><fieldset class="regpick"><legend style="font-weight:600;font-size:14px;margin-bottom:6px">您更倾向哪种方案？</legend><label class="on"><input type="radio" name="rplan" value="annual" checked><span>年付<small>每年付款一次，最划算</small></span></label><label><input type="radio" name="rplan" value="monthly"><span>月付<small>按月付款</small></span></label><label><input type="radio" name="rplan" value="unsure"><span>暂时不确定<small>两种都想了解</small></span></label></fieldset><label class="l" for="reg-email">电子邮箱</label><input id="reg-email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required><div class="rerr" role="alert" hidden></div><button type="submit" class="btn">登记我的兴趣</button><p class="rnote">我们只会用您的邮箱发送试用链接并通知您产品上线。试用需要绑定银行卡以确认身份，但不会扣款。</p></form></div></dialog><script id="reg-js">(function(){
+var W='https://purple-mountain-ecf7.guy-h-hinton.workers.dev',LANG="zh",S={"bad": "请输入有效的电子邮箱。", "fail": "暂时无法保存，请稍后再试。", "busy": "正在保存...", "btn": "登记我的兴趣", "ok_h": "谢谢，您已登记", "ok_p": "Easy School Fees Planner 于 2027 年开放时，我们会发邮件通知您。", "inv_h": "请查看您的邮箱", "inv_p": "我们已发邮件给您一个链接，可开始 7 天免费试用。如果几分钟内没有收到，请查看垃圾邮件文件夹。", "acct_p": "您已有账户，直接登录即可。方案于 2027 年开放时，我们会发邮件通知您。"};
 function $(s,r){return (r||document).querySelector(s)}
 function wire(f){ if(f.__w)return; f.__w=1;
  var labs=f.querySelectorAll('.regpick label');
@@ -678,7 +680,7 @@ function wire(f){ if(f.__w)return; f.__w=1;
   b.disabled=true; b.textContent=S.busy;
   fetch(W+'/register-interest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,plan:plan,lang:LANG,page:location.pathname.slice(0,60)})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok&&j&&j.ok,j:j}})}).then(function(x){
    if(!x.ok){ b.disabled=false; b.textContent=S.btn; er.textContent=(x.j&&x.j.error&&LANG==='en')?x.j.error:S.fail; er.hidden=false; return }
-   var d=document.createElement('div'); d.className='regok'; d.setAttribute('role','status'); d.innerHTML='<h3></h3><p></p>'; d.firstChild.textContent=S.ok_h; d.lastChild.textContent=S.ok_p; f.parentNode.replaceChild(d,f);
+   var d=document.createElement('div'); d.className='regok'; d.setAttribute('role','status'); d.innerHTML='<h3></h3><p></p>'; var jj=x.j||{}; d.firstChild.textContent=jj.invited?S.inv_h:S.ok_h; d.lastChild.textContent=jj.invited?S.inv_p:(jj.hasAccount?S.acct_p:S.ok_p); f.parentNode.replaceChild(d,f);
   }).catch(function(){ b.disabled=false; b.textContent=S.btn; er.textContent=S.fail; er.hidden=false });
  });
  }
@@ -688,9 +690,15 @@ function openReg(plan){ var f=$('form.regform',dlg); if(!f){ return } if(plan){ 
  if(dlg.showModal){ if(!dlg.open) dlg.showModal() }else{ dlg.setAttribute('open','') } }
 Array.prototype.forEach.call(document.querySelectorAll('form.regform'),wire);
 $('.rx',dlg).addEventListener('click',function(){ dlg.close?dlg.close():dlg.removeAttribute('open') });
-document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('[data-open-signup],[data-register]'); if(!a||a.closest('dialog#register'))return;
+document.addEventListener('click',function(e){ if(window.__sfpInvite)return; var a=e.target&&e.target.closest&&e.target.closest('[data-open-signup],[data-register]'); if(!a||a.closest('dialog#register'))return;
  e.preventDefault(); e.stopImmediatePropagation(); var p=a.getAttribute('data-plan'); openReg(p==='annual'||p==='monthly'?p:null) },true);
 window.sfpOpenSlim=function(){ openReg(null) }; window.sfpOpenRegister=openReg;
-if(/[?&](signup|subscribe)=/.test(location.search)) setTimeout(function(){ openReg(null) },0);
+// A trial link from the email: /?trial=TOKEN opens the original trial sign-up (kept hidden in the page) and sends the token with it.
+var TQ=/[?&]trial=([a-f0-9]{24})/.exec(location.search), TOKEN=TQ?TQ[1]:'';
+if(TOKEN){
+ var of=window.fetch; window.fetch=function(u,o){ try{ if(/\/create-trial-session$/.test(String(u&&u.url||u))&&o&&typeof o.body==='string'){ var b=JSON.parse(o.body); b.invite=TOKEN; o=Object.assign({},o,{body:JSON.stringify(b)}) } }catch(e){} return of.call(this,u,o) };
+ setTimeout(function(){ var el=document.querySelector('#signup')&&document.querySelector('[data-open-signup]'); if(!el) return; window.__sfpInvite=1; el.click(); window.__sfpInvite=0; },60);
+}
+if(/[?&](signup|subscribe)=/.test(location.search)&&!TOKEN) setTimeout(function(){ openReg(null) },0);
 })();</script></body>
 </html>

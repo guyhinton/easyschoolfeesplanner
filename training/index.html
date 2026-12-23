@@ -430,6 +430,8 @@ dialog#register .rtop h2{margin:0;color:var(--brand);font-size:24px;flex:1}
 dialog#register .rx{border:0;background:transparent;font-size:28px;line-height:1;cursor:pointer;color:var(--muted);min-width:44px;min-height:44px}
 @media (max-width:1100px),(pointer:coarse){dialog#register{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;box-shadow:none;background:#fff}dialog#register .dlg{max-height:none;height:100%;padding:calc(12px + env(safe-area-inset-top)) 20px 24px}}
 @media (max-width:1260px){.nav .pills a[href$="/privacy/"]{display:none}}
+#su-topaid{display:none!important}
+.trialnote{margin:12px 0 0;color:var(--brand);font-weight:700;font-size:16px}
 </style></head>
 <body>
 
@@ -659,8 +661,8 @@ m.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'
 document.querySelectorAll('[data-sitesh]').forEach(function(b){b.addEventListener('click',function(){var d={title:t[0],text:t[1],url:u};if(navigator.share){navigator.share(d).catch(function(e){if(e&&e.name==='AbortError')return;cp()});return}cp();function cp(){try{navigator.clipboard.writeText(u).then(function(){toast(t[2])},function(){toast(t[3])})}catch(e){toast(t[3])}}})})})();</script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 
-<dialog id="register" aria-labelledby="reg-title"><div class="dlg"><div class="rtop"><h2 id="reg-title">Register your interest</h2><button type="button" class="rx" aria-label="Close">&times;</button></div><form class="regform" novalidate><p class="sub" style="margin:0 0 6px;color:var(--muted);font-size:15px">Easy School Fees Planner opens in 2027. Choose the plan you would like and we will email you when it opens. No payment is taken now.</p><fieldset class="regpick"><legend style="font-weight:600;font-size:14px;margin-bottom:6px">Which plan would you prefer?</legend><label class="on"><input type="radio" name="rplan" value="annual" checked><span>Annual<small>One payment a year, best value</small></span></label><label><input type="radio" name="rplan" value="monthly"><span>Monthly<small>Pay month by month</small></span></label><label><input type="radio" name="rplan" value="unsure"><span>Not sure yet<small>Tell me about both</small></span></label></fieldset><label class="l" for="reg-email">Email address</label><input id="reg-email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required><div class="rerr" role="alert" hidden></div><button type="submit" class="btn">Register my interest</button><p class="rnote">We keep your email only to tell you about the launch. No payment is taken.</p></form></div></dialog><script id="reg-js">(function(){
-var W='https://purple-mountain-ecf7.guy-h-hinton.workers.dev',LANG="en",S={"bad": "Please enter a valid email address.", "fail": "We could not save that just now. Please try again.", "busy": "Saving...", "btn": "Register my interest", "ok_h": "Thank you, you are on the list", "ok_p": "We will email you when Easy School Fees Planner opens in 2027."};
+<dialog id="register" aria-labelledby="reg-title"><div class="dlg"><div class="rtop"><h2 id="reg-title">Register your interest</h2><button type="button" class="rx" aria-label="Close">&times;</button></div><form class="regform" novalidate><p class="sub" style="margin:0 0 6px;color:var(--muted);font-size:15px">Register now and we will email you a link to start your 7-day free trial. Plans and prices open in 2027, so tell us which plan you would prefer. No payment is taken now.</p><fieldset class="regpick"><legend style="font-weight:600;font-size:14px;margin-bottom:6px">Which plan would you prefer?</legend><label class="on"><input type="radio" name="rplan" value="annual" checked><span>Annual<small>One payment a year, best value</small></span></label><label><input type="radio" name="rplan" value="monthly"><span>Monthly<small>Pay month by month</small></span></label><label><input type="radio" name="rplan" value="unsure"><span>Not sure yet<small>Tell me about both</small></span></label></fieldset><label class="l" for="reg-email">Email address</label><input id="reg-email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="200" required><div class="rerr" role="alert" hidden></div><button type="submit" class="btn">Register my interest</button><p class="rnote">We keep your email only to send your trial link and tell you about the launch. We ask for a card to confirm the trial, but nothing is charged.</p></form></div></dialog><script id="reg-js">(function(){
+var W='https://purple-mountain-ecf7.guy-h-hinton.workers.dev',LANG="en",S={"bad": "Please enter a valid email address.", "fail": "We could not save that just now. Please try again.", "busy": "Saving...", "btn": "Register my interest", "ok_h": "Thank you, you are on the list", "ok_p": "We will email you when Easy School Fees Planner opens in 2027.", "inv_h": "Check your email", "inv_p": "We have emailed you a link to start your 7-day free trial. If it does not arrive in a few minutes, check your spam folder.", "acct_p": "You already have an account, so just sign in. We will email you when plans open in 2027."};
 function $(s,r){return (r||document).querySelector(s)}
 function wire(f){ if(f.__w)return; f.__w=1;
  var labs=f.querySelectorAll('.regpick label');
@@ -670,7 +672,7 @@ function wire(f){ if(f.__w)return; f.__w=1;
   b.disabled=true; b.textContent=S.busy;
   fetch(W+'/register-interest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,plan:plan,lang:LANG,page:location.pathname.slice(0,60)})}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok&&j&&j.ok,j:j}})}).then(function(x){
    if(!x.ok){ b.disabled=false; b.textContent=S.btn; er.textContent=(x.j&&x.j.error&&LANG==='en')?x.j.error:S.fail; er.hidden=false; return }
-   var d=document.createElement('div'); d.className='regok'; d.setAttribute('role','status'); d.innerHTML='<h3></h3><p></p>'; d.firstChild.textContent=S.ok_h; d.lastChild.textContent=S.ok_p; f.parentNode.replaceChild(d,f);
+   var d=document.createElement('div'); d.className='regok'; d.setAttribute('role','status'); d.innerHTML='<h3></h3><p></p>'; var jj=x.j||{}; d.firstChild.textContent=jj.invited?S.inv_h:S.ok_h; d.lastChild.textContent=jj.invited?S.inv_p:(jj.hasAccount?S.acct_p:S.ok_p); f.parentNode.replaceChild(d,f);
   }).catch(function(){ b.disabled=false; b.textContent=S.btn; er.textContent=S.fail; er.hidden=false });
  });
  }
@@ -680,9 +682,15 @@ function openReg(plan){ var f=$('form.regform',dlg); if(!f){ return } if(plan){ 
  if(dlg.showModal){ if(!dlg.open) dlg.showModal() }else{ dlg.setAttribute('open','') } }
 Array.prototype.forEach.call(document.querySelectorAll('form.regform'),wire);
 $('.rx',dlg).addEventListener('click',function(){ dlg.close?dlg.close():dlg.removeAttribute('open') });
-document.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('[data-open-signup],[data-register]'); if(!a||a.closest('dialog#register'))return;
+document.addEventListener('click',function(e){ if(window.__sfpInvite)return; var a=e.target&&e.target.closest&&e.target.closest('[data-open-signup],[data-register]'); if(!a||a.closest('dialog#register'))return;
  e.preventDefault(); e.stopImmediatePropagation(); var p=a.getAttribute('data-plan'); openReg(p==='annual'||p==='monthly'?p:null) },true);
 window.sfpOpenSlim=function(){ openReg(null) }; window.sfpOpenRegister=openReg;
-if(/[?&](signup|subscribe)=/.test(location.search)) setTimeout(function(){ openReg(null) },0);
+// A trial link from the email: /?trial=TOKEN opens the original trial sign-up (kept hidden in the page) and sends the token with it.
+var TQ=/[?&]trial=([a-f0-9]{24})/.exec(location.search), TOKEN=TQ?TQ[1]:'';
+if(TOKEN){
+ var of=window.fetch; window.fetch=function(u,o){ try{ if(/\/create-trial-session$/.test(String(u&&u.url||u))&&o&&typeof o.body==='string'){ var b=JSON.parse(o.body); b.invite=TOKEN; o=Object.assign({},o,{body:JSON.stringify(b)}) } }catch(e){} return of.call(this,u,o) };
+ setTimeout(function(){ var el=document.querySelector('#signup')&&document.querySelector('[data-open-signup]'); if(!el) return; window.__sfpInvite=1; el.click(); window.__sfpInvite=0; },60);
+}
+if(/[?&](signup|subscribe)=/.test(location.search)&&!TOKEN) setTimeout(function(){ openReg(null) },0);
 })();</script></body>
 </html>
